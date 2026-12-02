@@ -1,0 +1,4396 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Haruka Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg1: #FFF9F2;
+  --surface: rgba(255, 255, 255, 0.94);
+  --solid: #FFFFFF;
+  --soft: #FFF1F3;
+  --edge: #F3DCD6;
+  --text: #5A3E2E;
+  --muted: #957B6C;
+  --pink: #F4B6C2;
+  --pink-l: #FBDDE4;
+  --pink-m: #EE9DB0;
+  --pink-d: #E58AA1;
+  --pink-s: #B04A6B;
+  --caramel: #C58A5B;
+  --butter: #F6DE9C;
+  --sky: #BFDDE0;
+  --lilac: #DCD2F2;
+  --mint: #CDEBDD;
+  --holo:
+    radial-gradient(circle at 8% 4%, rgba(191, 221, 224, 0.45), transparent 36%),
+    radial-gradient(circle at 92% 8%, rgba(244, 182, 194, 0.38), transparent 38%),
+    radial-gradient(circle at 88% 70%, rgba(220, 210, 242, 0.35), transparent 40%),
+    radial-gradient(circle at 8% 92%, rgba(246, 222, 156, 0.4), transparent 38%);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 76px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  font-size: 13px;
+  background-color: var(--bg1);
+  background-image: var(--holo);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: 'Prompt', sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg1);
+  z-index: 80;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cpath d='M22 12l2.4 6.6 6.6 2.4-6.6 2.4L22 30l-2.4-6.6L13 21l6.6-2.4z' fill='white'/%3E%3Cpath d='M104 86l1.8 4.8 4.8 1.8-4.8 1.8-1.8 4.8-1.8-4.8-4.8-1.8 4.8-1.8z' fill='white'/%3E%3Ccircle cx='72' cy='40' r='2.2' fill='white'/%3E%3Ccircle cx='30' cy='108' r='1.8' fill='white'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: 'Prompt', sans-serif;
+  font-weight: 600;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+input, select, textarea {
+  font: inherit;
+  color: var(--text);
+}
+
+/* Proportional viewport container with generous margins */
+.app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 6px 20px 64px;
+}
+
+@media (min-width: 640px) {
+  .app {
+    padding: 10px 28px 72px;
+  }
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 99px;
+  background: linear-gradient(180deg, #FCCDD7, var(--pink));
+  color: #5A3E2E;
+  box-shadow: 0 6px 14px -8px var(--pink-d), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  transition: transform 0.25s var(--spring);
+}
+
+.btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.02); }
+.btn:active:not(:disabled) { transform: scale(0.96); }
+
+.btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 99px;
+  background: var(--pink-l);
+  color: var(--text);
+  transition: transform 0.2s var(--spring);
+}
+
+.btn-soft:hover:not(:disabled) { transform: translateY(-1px); }
+
+.btn-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: #FFE5EA;
+  color: var(--pink-s);
+  transition: transform 0.2s var(--spring);
+}
+
+.btn-danger:hover:not(:disabled) { transform: scale(1.04); }
+
+/* Sticky Pill Header */
+.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 40;
+  padding: 10px 20px 0;
+}
+
+@media (min-width: 640px) {
+  .top {
+    padding: 12px 28px 0;
+  }
+}
+
+.top-in {
+  max-width: 824px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 10px 0 15px;
+  background: var(--surface);
+  border: 1.5px solid #FFFFFF;
+  border-radius: 99px;
+  box-shadow: 0 10px 26px -16px rgba(197, 138, 91, 0.65);
+}
+
+.burger {
+  width: 24px;
+  height: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1px 0;
+}
+
+.burger i {
+  display: block;
+  height: 2.5px;
+  border-radius: 3px;
+  background: var(--text);
+  transition: transform 0.3s var(--spring), width 0.25s var(--spring);
+}
+
+.burger i:nth-child(2) { width: 70%; }
+.burger:hover i:nth-child(2) { width: 100%; }
+
+.brand {
+  font-family: 'Prompt', sans-serif;
+  font-size: 17.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--pink-s);
+  justify-self: center;
+}
+
+.icons {
+  display: flex;
+  gap: 6px;
+}
+
+.ic {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--pink-l);
+  display: grid;
+  place-items: center;
+  transition: transform 0.25s var(--spring), background 0.2s;
+}
+
+.ic:hover { transform: scale(1.1) rotate(-5deg); }
+.ic:active { transform: scale(0.9); }
+
+.ic.active-nav {
+  background: var(--pink);
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.ic svg {
+  width: 15px;
+  height: 15px;
+  stroke: #5A3E2E;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ic i {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 99px;
+  background: var(--pink-s);
+  color: #fff;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+}
+
+.ic.pop { animation: pop 0.45s var(--spring); }
+
+/* Top Landscape Banner Carousel */
+.car {
+  position: relative;
+  margin: 14px 0 0;
+}
+
+.track {
+  --sw: min(78vw, 410px);
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px calc(50% - var(--sw) / 2) 10px;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+}
+
+.track:active, .sq-track:active { cursor: grabbing; }
+.track::-webkit-scrollbar { display: none; }
+
+.slide {
+  flex: 0 0 var(--sw);
+  aspect-ratio: 2.1 / 1;
+  scroll-snap-align: center;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 14px 30px;
+  border-radius: 24px;
+  border: 2px solid #fff;
+  color: #5A3E2E;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 14px 26px -20px rgba(197, 138, 91, 0.85);
+}
+
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.9) 3.5px, transparent 4.5px);
+  background-size: 26px 26px;
+  opacity: 0.4;
+}
+
+.slide .sc { position: relative; z-index: 1; }
+
+.slide small {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.85);
+  margin-bottom: 4px;
+  color: var(--pink-s);
+}
+
+.slide h2 {
+  font-size: clamp(13.5px, 3.6vw, 16.5px);
+  line-height: 1.3;
+}
+
+.slide p {
+  font-size: 11px;
+  margin-top: 3px;
+  opacity: 0.88;
+}
+
+.slide-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  pointer-events: none;
+}
+
+.s0 { background: linear-gradient(140deg, #FFEDF1, var(--pink)); }
+.s1 { background: linear-gradient(140deg, #F5F0FF, var(--lilac)); }
+.s2 { background: linear-gradient(140deg, #EDF7F8, var(--sky)); }
+.s3 { background: linear-gradient(140deg, #FFF8E0, var(--butter)); }
+
+.sp {
+  position: absolute;
+  font-style: normal;
+  color: #fff;
+  text-shadow: 0 0 6px var(--pink-d);
+  animation: twinkle 2.6s ease-in-out infinite;
+  z-index: 2;
+}
+
+.sp.a { top: 12%; left: 9%; font-size: 14px; }
+.sp.b { bottom: 12%; right: 9%; font-size: 16px; animation-delay: 1s; }
+
+.arr {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-70%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 3px 8px -3px rgba(90, 62, 46, 0.4);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--text);
+  padding-bottom: 2px;
+  transition: transform 0.2s var(--spring);
+}
+
+.arr:hover { transform: translateY(-70%) scale(1.12); }
+.arr.l { left: calc(50% - min(78vw, 410px) / 2 + 6px); }
+.arr.r { right: calc(50% - min(78vw, 410px) / 2 + 6px); }
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.dots button {
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--pink-l);
+  transition: width 0.3s var(--spring), background 0.2s;
+}
+
+.dots button.on {
+  background: var(--pink-d);
+  width: 20px;
+}
+
+/* Second 1:1 Square Rounded Carousel */
+.sq-car {
+  position: relative;
+  margin: 14px 0 0;
+}
+
+.sq-track {
+  --sqw: min(52vw, 196px);
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px calc(50% - var(--sqw) / 2) 10px;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+}
+
+.sq-track::-webkit-scrollbar { display: none; }
+
+.sq-slide {
+  flex: 0 0 var(--sqw);
+  aspect-ratio: 1 / 1;
+  scroll-snap-align: center;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 14px;
+  border-radius: 26px;
+  border: 2px solid #fff;
+  color: #5A3E2E;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 14px 26px -20px rgba(197, 138, 91, 0.85);
+  transition: transform 0.3s var(--spring);
+}
+
+.sq-slide:hover { transform: translateY(-3px); }
+
+.sq-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.9) 3px, transparent 4px);
+  background-size: 22px 22px;
+  opacity: 0.42;
+}
+
+.sq-slide .sc { position: relative; z-index: 1; }
+
+.sq-slide small {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--pink-s);
+  margin-bottom: 5px;
+}
+
+.sq-slide h3 {
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.sq-slide p {
+  font-size: 10.5px;
+  margin-top: 3px;
+  opacity: 0.88;
+}
+
+.sq-arr {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-65%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 3px 8px -3px rgba(90, 62, 46, 0.4);
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--text);
+  padding-bottom: 2px;
+  transition: transform 0.2s var(--spring);
+}
+
+.sq-arr:hover { transform: translateY(-65%) scale(1.12); }
+.sq-arr.l { left: calc(50% - min(52vw, 196px) / 2 + 6px); }
+.sq-arr.r { right: calc(50% - min(52vw, 196px) / 2 + 6px); }
+
+/* Welcome Card */
+.welcome {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  align-items: center;
+  gap: 10px;
+  max-width: 600px;
+  margin: 40px auto 0;
+  padding: 15px 16px 15px 10px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #FFFFFF, rgba(255, 255, 255, 0.78));
+  border: 1.5px solid #fff;
+  box-shadow: 0 16px 34px -24px rgba(197, 138, 91, 0.75);
+}
+
+.wm {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 102px;
+  margin-top: -34px;
+}
+
+.wm::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--sky), var(--pink-l), var(--butter), var(--mint), var(--lilac), var(--sky));
+  opacity: 0.72;
+  filter: blur(1px);
+  animation: spin 20s linear infinite;
+}
+
+.wm img {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  filter: drop-shadow(0 8px 8px rgba(90, 62, 46, 0.18));
+  animation: bob 3.6s ease-in-out infinite;
+}
+
+.wm .sp.a { top: 4%; left: -4%; }
+.wm .sp.b { top: 28%; right: -6%; bottom: auto; }
+
+.wt .script {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--pink-s);
+  margin-bottom: 2px;
+}
+
+.wt h3 { font-size: 13.5px; line-height: 1.35; }
+.wt p { font-size: 11.5px; color: var(--muted); margin: 2px 0 8px; }
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lk {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--pink-s);
+  text-decoration: none;
+  box-shadow: 0 3px 8px -4px rgba(176, 74, 107, 0.5);
+  transition: transform 0.25s var(--spring);
+}
+
+.lk:hover { transform: scale(1.06) rotate(-2deg); }
+
+/* Section Divider */
+.sec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 600px;
+  margin: 26px auto 12px;
+}
+
+.sec .script {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--pink-l);
+  color: var(--pink-s);
+}
+
+.sec h2 { font-size: 14px; }
+.sec::after { content: ""; flex: 1; border-top: 1.5px dashed var(--pink); }
+
+/* Clean 3-Part Filter Box */
+.filterbox {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.fbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1.5px solid var(--pink-l);
+  font-size: 12px;
+  box-shadow: 0 8px 18px -14px rgba(197, 138, 91, 0.75);
+  transition: transform 0.25s var(--spring);
+}
+
+.fbar:active { transform: scale(0.99); }
+
+.fbar svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--text);
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fbar span { flex: 1; text-align: left; }
+.fbar .chev { transition: transform 0.35s var(--spring); }
+.open .chev { transform: rotate(180deg); }
+
+.fpanel {
+  display: none;
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1.5px solid var(--pink-l);
+}
+
+.open .fpanel {
+  display: block;
+  animation: pop 0.35s var(--spring);
+}
+
+.fgroup + .fgroup {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--edge);
+}
+
+.flabel {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.tabs, .subs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+@media (min-width: 520px) {
+  .tabs, .subs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tab, .sub, .link {
+  font-size: 11.5px;
+  padding: 6px 10px;
+  border-radius: 99px;
+  background: var(--pink-l);
+  color: #5A3E2E;
+  text-align: center;
+  transition: transform 0.2s var(--spring), background 0.2s;
+}
+
+.sub {
+  background: #fff;
+  font-size: 11px;
+  border: 1px solid var(--pink-l);
+}
+
+.tab:hover, .sub:hover, .link:hover { transform: translateY(-1px); }
+.tab.on { background: var(--pink); font-weight: 600; }
+.sub.on { background: var(--butter); border-color: var(--butter); font-weight: 600; }
+.link.on { background: var(--lilac); font-weight: 600; }
+
+.frow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  align-items: center;
+}
+
+@media (min-width: 520px) {
+  .frow {
+    grid-template-columns: 1fr 1fr 1.2fr;
+  }
+}
+
+.frow select {
+  grid-column: 1 / -1;
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--pink-l);
+  border-radius: 99px;
+  padding: 6px 12px;
+  font-size: 11.5px;
+  outline: 0;
+  color: #5A3E2E;
+}
+
+@media (min-width: 520px) {
+  .frow select {
+    grid-column: auto;
+  }
+}
+
+/* Category Tiles */
+.k0 { background: linear-gradient(150deg, #FFEDF1, var(--pink)); }
+.k1 { background: linear-gradient(150deg, #FFF8E0, var(--butter)); }
+.k2 { background: linear-gradient(150deg, #EDF7F8, var(--sky)); }
+.k3 { background: linear-gradient(150deg, #F5F0FF, var(--lilac)); }
+
+.cats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 600px;
+  margin: 12px auto 0;
+}
+
+@media (min-width: 680px) {
+  .cats {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 760px;
+  }
+}
+
+.cat {
+  text-align: left;
+  padding: 10px 10px 12px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1.5px solid #fff;
+  box-shadow: 0 12px 24px -20px rgba(197, 138, 91, 0.85);
+  transition: transform 0.35s var(--spring);
+}
+
+.cat:hover { transform: translateY(-4px) rotate(-0.5deg); }
+.cat:active { transform: scale(0.97); }
+
+.cthumb, .ptile, .stile {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.cthumb {
+  height: 64px;
+  border-radius: 16px;
+  margin-bottom: 8px;
+}
+
+.cthumb::before, .ptile::before, .stile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.85) 3px, transparent 4px);
+  background-size: 20px 20px;
+  opacity: 0.5;
+}
+
+.g {
+  position: relative;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  color: #5A3E2E;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.cat h3 { font-size: 12.5px; padding: 0 3px; }
+.cn { font-size: 11px; color: var(--muted); padding: 0 3px; }
+
+/* Contact & Footer */
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 600px;
+  margin: 28px auto 0;
+  padding: 14px 18px 14px 14px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #FFEDF1, #FFF8E0);
+  border: 1.5px solid #fff;
+  box-shadow: 0 14px 28px -22px rgba(197, 138, 91, 0.85);
+}
+
+.cface {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #fff;
+  background: #FFE9F0;
+  box-shadow: 0 6px 14px -8px rgba(90, 62, 46, 0.5);
+}
+
+.cface img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ct h3 { font-size: 13.5px; }
+.ct p { font-size: 11.5px; color: #7A5F50; margin: 2px 0 8px; }
+
+.foot {
+  position: relative;
+  text-align: center;
+  margin-top: 32px;
+  padding: 16px 0 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.foot b {
+  display: block;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  margin-bottom: 2px;
+  color: var(--pink-s);
+}
+
+/* Full-screen View Headers */
+.pagehead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 14px;
+}
+
+.pagehead h2 {
+  flex: 1;
+  font-size: 15px;
+  min-width: 140px;
+}
+
+.back-chip {
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1.5px solid var(--pink-l);
+  transition: transform 0.2s var(--spring);
+}
+
+.back-chip:hover { transform: translateX(-2px); }
+
+#count, #fav-count, #queue-count {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* Product Grid */
+.pgrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (min-width: 600px) {
+  .pgrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+}
+
+@media (min-width: 840px) {
+  .pgrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.pcard {
+  position: relative;
+  padding: 8px 8px 11px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1.5px solid #fff;
+  box-shadow: 0 12px 24px -20px rgba(197, 138, 91, 0.85);
+  transition: transform 0.35s var(--spring);
+}
+
+.pcard:hover { transform: translateY(-4px) rotate(-0.5deg); }
+.pcard:nth-child(even):hover { transform: translateY(-4px) rotate(0.5deg); }
+
+.ptile {
+  aspect-ratio: 1 / 0.86;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+.ptile img.tile-img, .stile img.tile-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.44;
+  pointer-events: none;
+}
+
+.ptile .g {
+  font-size: 12.5px;
+  transition: transform 0.3s var(--spring);
+}
+
+.pcard:hover .g { transform: scale(1.06); }
+
+.ptag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  font-size: 9.5px;
+  font-weight: 600;
+  background: #fff;
+  color: var(--pink-s);
+  padding: 2px 9px;
+  border-radius: 99px;
+}
+
+.heart {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  display: grid;
+  place-items: center;
+  transition: transform 0.3s var(--spring);
+}
+
+.heart:hover { transform: scale(1.12); }
+
+.heart svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--pink-s);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+
+.heart.on svg {
+  fill: var(--pink-s);
+  animation: pop 0.45s var(--spring);
+}
+
+.pinfo { padding: 7px 4px 0; }
+
+.pname {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  min-height: 2.7em;
+  color: var(--text);
+}
+
+.prow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+
+.pprice {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pink-s);
+}
+
+.pprice s {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 4px;
+}
+
+.plus {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FCCDD7, var(--pink));
+  color: #5A3E2E;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 8px -4px var(--pink-d);
+  transition: transform 0.25s var(--spring), background 0.2s;
+}
+
+.plus.in-cart {
+  background: var(--mint);
+  font-size: 12px;
+}
+
+.plus:hover { transform: scale(1.12); }
+.plus:active { transform: scale(0.9); }
+
+.empty {
+  display: none;
+  text-align: center;
+  padding: 36px 18px;
+  margin-top: 14px;
+  border-radius: 24px;
+  border: 1.5px dashed var(--pink);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.state-banner {
+  text-align: center;
+  padding: 12px 16px;
+  margin: 12px auto 0;
+  max-width: 600px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 1.5px dashed var(--pink);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.state-banner.err {
+  border-color: var(--pink-s);
+  color: var(--pink-s);
+  background: #FFF4F6;
+}
+
+/* Full-screen Cart View */
+.cart-wrap {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.prog {
+  padding: 15px 18px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--butter), #FFE3EC);
+  margin-bottom: 14px;
+}
+
+.prog .t {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 8px;
+  color: #5B3F33;
+}
+
+.bar {
+  height: 11px;
+  border-radius: 99px;
+  background: #fff;
+  padding: 2px;
+}
+
+.bar div {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--pink), var(--lilac), var(--sky));
+  width: 0;
+  transition: width 0.5s var(--spring);
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  border: 2px solid var(--solid);
+  border-radius: 22px;
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+
+.item-thumb {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 1.5px solid #fff;
+  box-shadow: 0 4px 10px -6px rgba(197, 138, 91, 0.75);
+}
+
+.item-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.item-thumb .g {
+  font-size: 10px;
+  padding: 2px 7px;
+}
+
+.item h4 { font-size: 12.5px; font-weight: 600; line-height: 1.4; }
+.item small { font-size: 11px; color: var(--muted); }
+
+.rm {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--pink-s);
+  background: var(--soft);
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.fsel {
+  margin: 14px 0;
+  border: 2.5px dashed var(--pink);
+  border-radius: 24px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.fsel h5 {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fopt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  font-size: 12px;
+  padding: 9px 14px;
+  border-radius: 99px;
+  background: #fff;
+  border: 2px solid var(--edge);
+  margin-top: 7px;
+  color: #5B3F33;
+  transition: transform 0.25s var(--spring);
+}
+
+.fopt:hover:not(:disabled) { transform: scale(1.01); }
+.fopt:disabled { opacity: 0.45; cursor: not-allowed; }
+.fopt.on { background: var(--butter); border-color: #F3D47A; font-weight: 600; }
+
+.cart-summary {
+  padding: 18px 20px;
+  background: var(--surface);
+  border: 2px solid var(--solid);
+  border-radius: 26px;
+  margin-top: 14px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.row.tot {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  padding-top: 10px;
+  margin-top: 8px;
+  border-top: 2px dashed var(--edge);
+}
+
+.row.tot span:last-child { color: var(--pink-s); }
+
+.order-box {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1.5px dashed var(--edge);
+}
+
+.order-box label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+.order-box input, .order-box textarea {
+  width: 100%;
+  background: #fff;
+  border: 1.5px solid var(--edge);
+  border-radius: 14px;
+  padding: 8px 12px;
+  font-size: 12px;
+  outline: 0;
+  margin-bottom: 6px;
+}
+
+.order-box input:focus, .order-box textarea:focus {
+  border-color: var(--pink-d);
+}
+
+.order-box textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.req-pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--soft);
+  color: var(--pink-s);
+}
+
+/* Payment Card & Slip Upload */
+.pay-card {
+  margin-top: 14px;
+  padding: 15px 16px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #FFFDFB, #FFF1F5);
+  border: 1.5px solid var(--pink-l);
+}
+
+.pay-card h4 {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.pay-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+@media (min-width: 560px) {
+  .pay-grid {
+    grid-template-columns: 1.3fr 0.85fr;
+  }
+}
+
+.bank-box {
+  background: #fff;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.acc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0;
+}
+
+.qr-box {
+  background: #fff;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  padding: 10px;
+  text-align: center;
+}
+
+.qr-box img {
+  width: 126px;
+  height: 126px;
+  object-fit: contain;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto 4px;
+}
+
+.qr-box small {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+/* Queue Tracking View */
+.queue-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.queue-search-card {
+  background: var(--surface);
+  border: 2px solid var(--solid);
+  border-radius: 24px;
+  padding: 15px 18px;
+  margin-bottom: 14px;
+}
+
+.queue-search-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.queue-search-row input {
+  flex: 1;
+  min-width: 190px;
+  background: #fff;
+  border: 1.5px solid var(--edge);
+  border-radius: 99px;
+  padding: 8px 14px;
+  font-size: 12px;
+  outline: 0;
+}
+
+.q-card {
+  background: var(--surface);
+  border: 2px solid var(--solid);
+  border-radius: 24px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 10px 22px -18px rgba(197, 138, 91, 0.75);
+}
+
+.q-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.q-num {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--pink-l);
+  color: var(--pink-s);
+  margin-right: 6px;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 10px 0 12px;
+}
+
+.step-box {
+  background: #fff;
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 7px 8px;
+  text-align: center;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.step-box.done {
+  background: var(--mint);
+  border-color: #B4DFCA;
+  color: #2B5E46;
+  font-weight: 600;
+}
+
+.owner-note-box {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: #FFF8E6;
+  border: 1px solid var(--butter);
+  font-size: 11.5px;
+  color: #6B5023;
+}
+
+/* Full-screen Admin View */
+.admin-wrap {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.admin-header-box {
+  background: var(--surface);
+  border: 2px solid var(--solid);
+  border-radius: 24px;
+  padding: 14px 16px;
+  margin: 14px 0 14px;
+  box-shadow: 0 10px 24px -18px rgba(197, 138, 91, 0.7);
+}
+
+.admin-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-header-title {
+  font-size: 16px;
+  text-align: center;
+  margin-top: 10px;
+  color: var(--text);
+}
+
+.admin-nav {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 640px) {
+  .admin-nav {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.admin-tab {
+  padding: 9px 10px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+  background: var(--surface);
+  border: 1.5px solid var(--pink-l);
+  transition: transform 0.2s var(--spring), background 0.2s;
+  position: relative;
+}
+
+.admin-tab:hover { transform: translateY(-2px); }
+
+.admin-tab.on {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: var(--text);
+}
+
+.tab-badge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 10px;
+  background: var(--pink-s);
+  color: #fff;
+}
+
+.admin-card {
+  background: var(--surface);
+  border: 2px solid var(--solid);
+  border-radius: 24px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 12px 26px -22px rgba(197, 138, 91, 0.75);
+}
+
+.admin-card h3 {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 11px;
+}
+
+@media (min-width: 640px) {
+  .form-grid.two { grid-template-columns: 1fr 1fr; }
+  .form-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.field input, .field select, .field textarea {
+  background: #fff;
+  border: 1.5px solid var(--edge);
+  border-radius: 14px;
+  padding: 8px 12px;
+  font-size: 12px;
+  outline: 0;
+  width: 100%;
+}
+
+.field textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+
+.img-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #fff;
+  border: 1.5px dashed var(--pink);
+  border-radius: 16px;
+  padding: 9px 11px;
+}
+
+.img-prev {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  object-fit: cover;
+  background: var(--soft);
+  border: 1px solid var(--edge);
+  flex: none;
+}
+
+.admin-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+@media (min-width: 680px) {
+  .admin-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.admin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1.5px solid var(--edge);
+}
+
+.admin-row h4 { font-size: 12.5px; line-height: 1.35; }
+.admin-row small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.admin-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+.order-card {
+  background: #fff;
+  border: 1.5px solid var(--edge);
+  border-radius: 20px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.status-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 99px;
+}
+
+.st-pending { background: #FFF3D6; color: #9A6715; }
+.st-working { background: #E3F4F6; color: #2D6E78; }
+.st-done { background: #DCF6E8; color: #2A7A54; }
+.st-issue { background: #FFE2E8; color: #A63356; }
+
+.slip-thumb {
+  width: 72px;
+  height: 92px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1.5px solid var(--pink-l);
+  cursor: pointer;
+  flex: none;
+}
+
+/* Admin Lock Gate */
+.admin-lock {
+  max-width: 390px;
+  margin: 24px auto;
+  text-align: center;
+}
+
+.admin-lock input {
+  width: 100%;
+  background: #fff;
+  border: 1.5px solid var(--pink);
+  border-radius: 99px;
+  padding: 9px 16px;
+  font-size: 13px;
+  text-align: center;
+  outline: 0;
+  margin: 10px 0 0;
+}
+
+/* Product Detail Sheet */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(90, 62, 46, 0.38);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+
+.sheet.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sheet-in {
+  width: min(100%, 440px);
+  padding: 18px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+  border-radius: 28px 28px 0 0;
+  background: var(--bg1);
+  transform: translateY(100%);
+  transition: transform 0.45s var(--spring);
+}
+
+.sheet.on .sheet-in {
+  transform: none;
+}
+
+.sheet-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.stile {
+  height: 100px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+}
+
+.stile .g { font-size: 16px; }
+.sheet-in h3 { font-size: 14.5px; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 7px 0;
+}
+
+.chips span {
+  font-size: 11px;
+  padding: 2px 10px;
+  border-radius: 99px;
+  background: var(--pink-l);
+  color: #5A3E2E;
+}
+
+.sheet-in p { font-size: 12px; color: var(--muted); }
+
+.srow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+}
+
+.srow .pprice { font-size: 18px; }
+
+/* Fixed Side Hamburger Drawer Menu */
+.back {
+  position: fixed;
+  inset: 0;
+  background: rgba(91, 63, 51, 0.38);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.back.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.menu {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  left: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: min(74vw, 248px);
+  padding: 16px 14px 20px;
+  overflow-y: auto;
+  background: var(--bg1);
+  border: 2px solid var(--solid);
+  border-radius: 28px;
+  z-index: 60;
+  transform: translateX(calc(-100% - 28px));
+  transition: transform 0.42s var(--spring);
+  box-shadow: 0 20px 50px -18px rgba(90, 62, 46, 0.55);
+}
+
+.menu.on {
+  transform: translateX(0);
+}
+
+.mhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px 8px;
+  margin-bottom: 4px;
+  border-bottom: 1.5px dashed var(--pink-l);
+}
+
+.mhead span {
+  font-family: 'Prompt', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--pink-s);
+  line-height: 1.2;
+}
+
+.x {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 0 var(--edge);
+  transition: transform 0.25s var(--spring);
+  color: #5B3F33;
+  font-size: 13px;
+}
+
+.x:hover {
+  transform: rotate(90deg) scale(1.1);
+}
+
+.mi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  padding: 8px 14px;
+  margin-top: 6px;
+  border-radius: 99px;
+  background: var(--pink-l);
+  color: #5A3E2E;
+  font-size: 12.5px;
+  font-weight: 500;
+  transition: transform 0.22s var(--spring), background 0.2s;
+}
+
+.mi:hover {
+  transform: translateX(4px);
+  background: var(--pink);
+}
+
+.mi.admin-mi {
+  background: var(--butter);
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.mi.admin-mi:hover {
+  background: #F3D17A;
+}
+
+/* Single-line Compact Toast */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 98;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  pointer-events: none;
+  max-width: 92vw;
+}
+
+.toast {
+  background: #fff;
+  color: #5B3F33;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 99px;
+  border: 1.5px solid var(--pink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90vw;
+  box-shadow: 0 8px 20px -8px rgba(232, 143, 174, 0.8);
+  animation: pop 0.4s var(--spring);
+}
+
+.toast::before {
+  content: "✦ ";
+  color: var(--pink-s);
+}
+
+/* Floating Back-to-Top Button positioned above toast area */
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #FCCDD7, var(--pink));
+  border: 2px solid #fff;
+  color: #5A3E2E;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 18px -6px rgba(176, 74, 107, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(14px) scale(0.9);
+  transition: opacity 0.25s ease, transform 0.3s var(--spring);
+}
+
+.to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.to-top:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+.to-top:active {
+  transform: scale(0.94);
+}
+
+.to-top svg {
+  width: 18px;
+  height: 18px;
+  stroke: #5A3E2E;
+  fill: none;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8) rotate(0); }
+  50% { opacity: 1; transform: scale(1.25) rotate(20deg); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.7); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <button class="burger" aria-label="เมนู" onclick="openMenu()"><i></i><i></i><i></i></button>
+    <button class="brand" id="header-brand" onclick="showView('home')">Haruka</button>
+    <div class="icons">
+      <button class="ic" id="nav-queue" aria-label="เช็คคิวส่งงาน" title="เช็คคิวส่งงาน" onclick="showView('queue')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg>
+        <i id="qbadge" hidden>0</i>
+      </button>
+      <button class="ic" id="nav-fav" aria-label="ที่ถูกใจ" title="ที่ถูกใจ" onclick="showView('favs')">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8 3.2 4.5 6.7 4.5c2 0 3.6 1.1 5.3 3 1.7-1.9 3.3-3 5.3-3 3.5 0 5.7 3.5 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>
+        <i id="favc" hidden>0</i>
+      </button>
+      <button class="ic cartbtn" id="nav-cart" aria-label="ตะกร้า" title="ตะกร้า" onclick="showView('cart')">
+        <svg viewBox="0 0 24 24"><path d="M5 9h14l-1.2 11H6.2z"/><path d="M9 9V7a3 3 0 016 0v2"/></svg>
+        <i id="badge">0</i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="app">
+  <!-- View 1: Home -->
+  <div id="view-home">
+    <div id="store-state-banner" class="state-banner" hidden></div>
+
+    <div class="car">
+      <div class="track" id="track"></div>
+      <button class="arr l" aria-label="ก่อนหน้า" onclick="go(-1,true)">‹</button>
+      <button class="arr r" aria-label="ถัดไป" onclick="go(1,true)">›</button>
+    </div>
+    <div class="dots" id="dots"></div>
+
+    <!-- Second 1:1 Square Slider -->
+    <div class="sq-car">
+      <div class="sq-track" id="sq-track"></div>
+      <button class="sq-arr l" aria-label="สไลด์สี่เหลี่ยมก่อนหน้า" onclick="goSq(-1,true)">‹</button>
+      <button class="sq-arr r" aria-label="สไลด์สี่เหลี่ยมถัดไป" onclick="goSq(1,true)">›</button>
+    </div>
+    <div class="dots" id="sq-dots"></div>
+
+    <section class="welcome">
+      <div class="wm">
+        <i class="sp a">✦</i><i class="sp b">✧</i>
+        <img id="welcome-img" alt="มาสคอตน้องแมวของร้าน">
+      </div>
+      <div class="wt">
+        <div class="script" id="welcome-tag">Welcome</div>
+        <h3 id="welcome-title"></h3>
+        <p id="welcome-desc"></p>
+        <div class="links">
+          <a class="lk" href="#" onclick="return openSocial('line')" id="welcome-line-btn">LINE</a>
+          <a class="lk" href="#" onclick="return openSocial('fb')" id="welcome-fb-btn">Facebook</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="sec"><span class="script" id="shop-sec-tag">Shop</span><h2 id="shop-sec-title">เลือกดูสินค้า</h2></div>
+    <div id="slot-home">
+      <div class="filterbox" id="filterbox">
+        <button class="fbar" onclick="toggleFilter()">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+          <span>ฟิลเตอร์ เลือกประเภทสินค้า</span>
+          <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="fpanel">
+          <div class="fgroup">
+            <span class="flabel">หมวดหมู่หลัก</span>
+            <div class="tabs" id="tabs"></div>
+          </div>
+          <div class="fgroup" id="sub-group" hidden>
+            <span class="flabel">หมวดหมู่ย่อย</span>
+            <div class="subs" id="subs"></div>
+          </div>
+          <div class="fgroup">
+            <span class="flabel">ราคา &amp; การเรียงลำดับ</span>
+            <div class="frow">
+              <button class="link on" id="pf-all" onclick="setPromo('all')">ทั้งหมด</button>
+              <button class="link" id="pf-promo" onclick="setPromo('promo')">ราคาโปรโมชั่น</button>
+              <select aria-label="เรียงลำดับ" onchange="sortBy=this.value;renderShop()">
+                <option value="f">แนะนำ</option>
+                <option value="a">ราคา: ต่ำ - สูง</option>
+                <option value="d">ราคา: สูง - ต่ำ</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cats" id="catlist"></div>
+
+    <section class="contact" id="contact">
+      <div class="cface"><img id="contact-img" alt=""></div>
+      <div class="ct">
+        <h3 id="contact-title"></h3>
+        <p id="contact-desc"></p>
+        <div class="links">
+          <a class="lk" href="#" onclick="return openSocial('line')" id="contact-line-btn">LINE</a>
+          <a class="lk" href="#" onclick="return openSocial('fb')" id="contact-fb-btn">Facebook</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- View 2: Full-screen Shop -->
+  <div id="view-shop" hidden>
+    <div class="pagehead">
+      <button class="back-chip" onclick="showView('home')">‹ หน้าแรก</button>
+      <h2 id="shopTitle">สินค้าทั้งหมด</h2>
+      <span id="count"></span>
+    </div>
+    <div id="slot-shop"></div>
+    <div class="pgrid" id="grid"></div>
+    <div class="empty" id="empty"></div>
+  </div>
+
+  <!-- View 3: Full-screen Favorites -->
+  <div id="view-favs" hidden>
+    <div class="pagehead">
+      <button class="back-chip" onclick="showView('home')">‹ หน้าแรก</button>
+      <h2>สินค้าที่ถูกใจ</h2>
+      <span id="fav-count">0 ชิ้น</span>
+    </div>
+    <div class="pgrid" id="fav-grid"></div>
+    <div class="empty" id="fav-empty">
+      ยังไม่มีสินค้าที่ถูกใจเลยค่ะ<br>แตะรูปหัวใจที่สินค้าที่ชอบได้เลยนะคะ<br><br>
+      <button class="btn" onclick="goAll()">ไปเลือกดูสินค้า</button>
+    </div>
+  </div>
+
+  <!-- View 4: Full-screen Cart (1 unit max per product, no +/- steppers) -->
+  <div id="view-cart" hidden>
+    <div class="pagehead">
+      <button class="back-chip" onclick="showView('shop')">‹ เลือกสินค้าต่อ</button>
+      <h2>ตะกร้าสินค้า</h2>
+      <button class="btn-soft" id="clear-cart-btn" onclick="clearCart()" hidden>ล้างตะกร้า</button>
+    </div>
+    <div class="cart-wrap">
+      <div class="prog">
+        <div class="t"><span id="ptxt"></span><b id="ppct">0%</b></div>
+        <div class="bar"><div id="pfill"></div></div>
+      </div>
+      <div id="cart-items"></div>
+      <div class="cart-summary" id="cart-summary" hidden>
+        <div class="row"><span>ยอดรวมสินค้า</span><span id="sub">฿0</span></div>
+        <div class="row" id="frow" hidden><span>ของแจกฟรี</span><span id="fname"></span></div>
+        <div class="row tot"><span>ยอดชำระสุทธิ</span><span id="tot">฿0</span></div>
+
+        <!-- Step 1: Dynamic Delivery Channels + Contact Field -->
+        <div class="order-box">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px">
+            <h4 style="font-size:13px">1. ข้อมูลสำหรับจัดส่งงาน</h4>
+            <span class="req-pill" id="del-req-badge"></span>
+          </div>
+
+          <div id="field-line-wrap" hidden>
+            <label for="cust-line">ลิงก์ LINE สำหรับรับงาน *</label>
+            <input id="cust-line" placeholder="วางลิงก์เพิ่มเพื่อน LINE (https://line.me/ti/p/...)" oninput="buildOrderText()">
+          </div>
+
+          <div id="field-gmail-wrap" hidden>
+            <label for="cust-gmail">อีเมลสำหรับรับไฟล์ (ต้องเป็น @gmail.com เท่านั้น) *</label>
+            <input id="cust-gmail" type="email" placeholder="example@gmail.com" oninput="buildOrderText()">
+          </div>
+
+          <label for="cust-fallback">ช่องทางติดต่อได้ *</label>
+          <input id="cust-fallback" oninput="buildOrderText()">
+
+          <label for="cust-note">หมายเหตุถึงร้าน</label>
+          <textarea id="cust-note" style="min-height:68px" oninput="buildOrderText()"></textarea>
+        </div>
+
+        <!-- Step 2: Payment QR + Copyable Account Number + Slip Upload -->
+        <div class="pay-card">
+          <h4>2. ช่องทางการโอนเงิน &amp; แนบสลิป</h4>
+          <div class="pay-grid">
+            <div class="bank-box" id="pay-bank-info"></div>
+            <div class="qr-box">
+              <img id="pay-qr-img" alt="QR Code รับเงิน">
+              <small id="pay-qr-caption">สแกน QR ชำระเงิน</small>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <label style="display:block;font-size:12px;font-weight:500;margin-bottom:6px">แนบสลิปการโอนเงิน *</label>
+            <div class="img-box">
+              <img id="slip-prev" class="img-prev" alt="ตัวอย่างสลิป" hidden>
+              <div style="flex:1;min-width:160px;display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                  <label class="btn-soft" style="cursor:pointer">เลือกรูปสลิปโอนเงิน <input type="file" id="slip-file" accept="image/*" hidden onchange="handleSlipUpload(this)"></label>
+                  <button type="button" class="btn-danger" id="slip-clear-btn" onclick="clearSlip()" hidden>ลบรูป</button>
+                </div>
+                <small style="font-size:11px;color:var(--muted)" id="slip-status-txt">กรุณาอัปโหลดรูปสลิปเพื่อยืนยันคำสั่งซื้อ</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-box">
+          <label for="order-preview">ข้อความสรุปออเดอร์</label>
+          <textarea id="order-preview" readonly></textarea>
+          <div style="display:grid;grid-template-columns:1fr;gap:8px">
+            <button type="button" class="btn" id="submit-order-btn" style="width:100%" onclick="submitCustomerOrder()">ยืนยันการสั่งซื้อและเข้าคิวส่งงาน</button>
+            <button type="button" class="btn-soft" style="width:100%" onclick="copyOrderText()">คัดลอกข้อความสรุปออเดอร์</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- View 5: Full-screen Queue Tracking -->
+  <div id="view-queue" hidden>
+    <div class="pagehead">
+      <button class="back-chip" onclick="showView('home')">‹ หน้าแรก</button>
+      <h2>เช็คคิวส่งสินค้า</h2>
+      <span id="queue-count">0 รายการ</span>
+    </div>
+    <div class="queue-wrap">
+      <div class="queue-search-card">
+        <label style="display:block;font-size:12px;font-weight:600;margin-bottom:6px">ค้นหาด้วยเลขออเดอร์ หรือ ช่องทางติดต่อได้</label>
+        <div class="queue-search-row">
+          <input id="queue-query" placeholder="เช่น HK-123456 หรือช่องทางติดต่อที่กรอกไว้" oninput="renderQueuePage()">
+          <button type="button" class="btn-soft" onclick="$('queue-query').value='';renderQueuePage()">แสดงทั้งหมด</button>
+        </div>
+      </div>
+      <div id="queue-list"></div>
+    </div>
+  </div>
+
+  <!-- View 6: Full-screen Admin -->
+  <div id="view-admin" hidden>
+    <div class="admin-wrap">
+      <div class="admin-header-box">
+        <div class="admin-header-top">
+          <button class="back-chip" onclick="showView('home')">‹ กลับหน้าร้าน</button>
+          <div style="display:flex;gap:6px">
+            <button class="btn-soft" id="admin-lock-btn" onclick="lockAdmin()" hidden>ออกจากระบบ</button>
+            <button class="btn-danger" onclick="resetStoreDefaults()">รีเซ็ตค่าเริ่มต้น</button>
+          </div>
+        </div>
+        <h2 class="admin-header-title">ระบบหลังบ้าน Haruka</h2>
+      </div>
+
+      <div class="admin-card admin-lock" id="admin-login-box">
+        <h3>เข้าสู่ระบบหลังบ้าน (เฉพาะเจ้าของร้าน)</h3>
+        <p id="admin-auth-msg" style="font-size:12px;color:var(--muted)">กรุณาเข้าสู่ระบบด้วยบัญชีแอดมินที่ได้รับสิทธิ์</p>
+        <input id="admin-email-input" type="email" placeholder="อีเมลแอดมิน" onkeydown="if(event.key==='Enter')unlockAdmin()">
+        <input id="admin-pw-input" type="password" placeholder="รหัสผ่าน" onkeydown="if(event.key==='Enter')unlockAdmin()">
+        <button type="button" class="btn" id="admin-login-btn" style="width:100%;margin-top:12px" onclick="unlockAdmin()">เข้าสู่ระบบ</button>
+      </div>
+
+      <div id="admin-panel" hidden>
+        <div class="admin-nav">
+          <button class="admin-tab on" data-atab="orders" onclick="switchAdminTab('orders')">ออเดอร์ลูกค้า<span class="tab-badge" id="orders-badge" hidden>0</span></button>
+          <button class="admin-tab" data-atab="products" onclick="switchAdminTab('products')">สินค้า</button>
+          <button class="admin-tab" data-atab="slides" onclick="switchAdminTab('slides')">แบนเนอร์ &amp; สไลด์ 1:1</button>
+          <button class="admin-tab" data-atab="store" onclick="switchAdminTab('store')">ข้อมูลร้าน · การโอน &amp; รูปภาพ</button>
+        </div>
+
+        <!-- Admin Tab 1: Orders -->
+        <div id="atab-orders">
+          <div class="admin-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+              <h3 style="margin:0">รายการออเดอร์ลูกค้า (<span id="admin-o-count">0</span>)</h3>
+              <select id="order-filter-status" onchange="renderAdminOrders()">
+                <option value="all">ทั้งหมด</option>
+                <option value="รอตรวจสอบสลิปโอนเงิน">รอตรวจสอบสลิปโอนเงิน</option>
+                <option value="รับเรื่องแล้ว · กำลังเตรียมจัดส่ง">รับเรื่องแล้ว · กำลังเตรียมจัดส่ง</option>
+                <option value="จัดส่งงานเรียบร้อย">จัดส่งงานเรียบร้อย</option>
+                <option value="มีปัญหา / รอติดต่อลูกค้า">มีปัญหา / รอติดต่อลูกค้า</option>
+              </select>
+            </div>
+            <div id="admin-olist" style="display:flex;flex-direction:column;gap:12px"></div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 2: Products -->
+        <div id="atab-products" hidden>
+          <div class="admin-card">
+            <h3 id="pform-heading">เพิ่มสินค้าใหม่</h3>
+            <form id="pform" onsubmit="saveProduct(event)">
+              <input type="hidden" id="p-edit-id">
+              <div class="form-grid two">
+                <div class="field">
+                  <label>ชื่อสินค้า *</label>
+                  <input id="p-name" required placeholder="เช่น ฟอนต์น้องเมฆกลม">
+                </div>
+                <div class="field">
+                  <label>หมวดหมู่หลัก *</label>
+                  <select id="p-cat" onchange="onAdminCatChange()" required></select>
+                </div>
+              </div>
+              <div class="form-grid three" style="margin-top:10px">
+                <div class="field">
+                  <label>ประเภท / หมวดย่อย *</label>
+                  <select id="p-sub" required></select>
+                </div>
+                <div class="field">
+                  <label>ช่องทางรับงานของลูกค้า *</label>
+                  <select id="p-del">
+                    <option value="line">ลิงก์ LINE</option>
+                    <option value="gmail">เมล @gmail.com เท่านั้น</option>
+                    <option value="both">ใช้ทั้งลิงก์ LINE และ @gmail.com</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>ราคาปกติ (บาท) *</label>
+                  <input id="p-reg" type="number" min="0" required placeholder="129">
+                </div>
+              </div>
+              <div class="form-grid two" style="margin-top:10px">
+                <div class="field">
+                  <label>ราคาขาย / โปรโมชั่น (บาท) *</label>
+                  <input id="p-price" type="number" min="0" required placeholder="89">
+                </div>
+                <div class="field">
+                  <label>รูปภาพสินค้า (อัปโหลดหรือลิงก์ URL)</label>
+                  <div class="img-box">
+                    <img id="p-img-prev" class="img-prev" alt="">
+                    <div style="flex:1;min-width:150px;display:flex;flex-direction:column;gap:6px">
+                      <input id="p-img" placeholder="https://... หรืออัปโหลดไฟล์" oninput="previewUrl('p-img','p-img-prev')">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <label class="btn-soft" style="cursor:pointer">อัปโหลดรูป <input type="file" accept="image/*" hidden onchange="readImageFile(this,'p-img','p-img-prev')"></label>
+                        <button type="button" class="btn-danger" onclick="clearFieldImage('p-img','p-img-prev')">ลบรูป</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="field" style="margin-top:10px">
+                <label>รายละเอียดสินค้า</label>
+                <textarea id="p-desc" placeholder="อธิบายรายละเอียดไฟล์หรือคอร์ส..."></textarea>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+                <button type="submit" class="btn" id="p-submit-btn">บันทึกสินค้า</button>
+                <button type="button" class="btn-soft" id="p-cancel-btn" onclick="resetProductForm()" hidden>ยกเลิกการแก้ไข</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-card">
+            <h3>รายการสินค้าทั้งหมด (<span id="admin-p-count">0</span>)</h3>
+            <div class="admin-list" id="admin-plist"></div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: Banner Carousel & 1:1 Square Slider -->
+        <div id="atab-slides" hidden>
+          <div class="admin-card">
+            <h3>สไลด์แบนเนอร์ด้านบน</h3>
+            <div class="admin-list" id="admin-slist"></div>
+          </div>
+          <div class="admin-card">
+            <h3>สไลด์สี่เหลี่ยมจัตุรัส (1:1) ด้านล่าง</h3>
+            <div class="admin-list" id="admin-sqlist"></div>
+          </div>
+        </div>
+
+        <!-- Admin Tab 4: Store Texts, Links, Images, Payment QR & Account, Freebies & Password -->
+        <div id="atab-store" hidden>
+          <div class="admin-card">
+            <h3>แก้ไขข้อความ ลิงก์ รูปภาพ และช่องทางการโอนเงิน</h3>
+            <form id="sform" onsubmit="saveStoreSettings(event)">
+              <div class="form-grid three">
+                <div class="field">
+                  <label>ชื่อแบรนด์บนหัวเว็บ</label>
+                  <input id="s-brand" required>
+                </div>
+                <div class="field">
+                  <label>ป้ายแท็กกล่องต้อนรับ</label>
+                  <input id="s-wtag" required>
+                </div>
+                <div class="field">
+                  <label>หัวข้อกล่องต้อนรับ</label>
+                  <input id="s-wtitle" required>
+                </div>
+              </div>
+              <div class="form-grid two" style="margin-top:10px">
+                <div class="field">
+                  <label>คำอธิบายกล่องต้อนรับ</label>
+                  <input id="s-wdesc" required>
+                </div>
+                <div class="field">
+                  <label>ยอดซื้อขั้นต่ำรับของแจกฟรี (บาท)</label>
+                  <input id="s-thr" type="number" min="1" required>
+                </div>
+              </div>
+              <div class="form-grid three" style="margin-top:10px">
+                <div class="field">
+                  <label>ป้ายแท็กหัวข้อหมวดสินค้า</label>
+                  <input id="s-sectag" required>
+                </div>
+                <div class="field">
+                  <label>หัวข้อหมวดสินค้า</label>
+                  <input id="s-sectitle" required>
+                </div>
+                <div class="field">
+                  <label>ข้อความท้ายเว็บ (Footer)</label>
+                  <input id="s-foot" required>
+                </div>
+              </div>
+              <div class="form-grid two" style="margin-top:10px">
+                <div class="field">
+                  <label>หัวข้อกล่องติดต่อ</label>
+                  <input id="s-ctitle" required>
+                </div>
+                <div class="field">
+                  <label>คำอธิบายกล่องติดต่อ</label>
+                  <input id="s-cdesc" required>
+                </div>
+              </div>
+              <div class="form-grid two" style="margin-top:10px">
+                <div class="field">
+                  <label>ข้อความปุ่ม LINE</label>
+                  <input id="s-linelabel" required>
+                </div>
+                <div class="field">
+                  <label>ลิงก์ LINE (URL)</label>
+                  <input id="s-line" placeholder="https://line.me/R/ti/p/@...">
+                </div>
+              </div>
+              <div class="form-grid two" style="margin-top:10px">
+                <div class="field">
+                  <label>ข้อความปุ่ม Facebook</label>
+                  <input id="s-fblabel" required>
+                </div>
+                <div class="field">
+                  <label>ลิงก์ Facebook (URL)</label>
+                  <input id="s-fb" placeholder="https://facebook.com/...">
+                </div>
+              </div>
+
+              <!-- Payment Settings -->
+              <div class="form-grid two" style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--pink)">
+                <div class="field">
+                  <label>ธนาคาร / ช่องทางรับโอน</label>
+                  <input id="s-bank" placeholder="เช่น ธนาคารกสิกรไทย / พร้อมเพย์">
+                </div>
+                <div class="field">
+                  <label>เลขบัญชี / เบอร์พร้อมเพย์ (คัดลอกได้)</label>
+                  <input id="s-accno" placeholder="เช่น 123-4-56789-0">
+                </div>
+              </div>
+              <div class="form-grid two" style="margin-top:10px">
+                <div class="field">
+                  <label>ชื่อบัญชีรับโอน</label>
+                  <input id="s-accname" placeholder="เช่น น.ส. ฮารุกะ ช็อป">
+                </div>
+                <div class="field">
+                  <label>ข้อความใต้รูปคิวอาร์โค้ด</label>
+                  <input id="s-qrcaption" placeholder="เช่น สแกน QR ชำระเงิน">
+                </div>
+              </div>
+
+              <div class="form-grid three" style="margin-top:10px">
+                <div class="field">
+                  <label>รูปมาสคอตต้อนรับ</label>
+                  <div class="img-box">
+                    <img id="s-wimg-prev" class="img-prev" alt="">
+                    <div style="flex:1;min-width:130px;display:flex;flex-direction:column;gap:6px">
+                      <input id="s-wimg" placeholder="URL หรืออัปโหลด" oninput="previewUrl('s-wimg','s-wimg-prev')">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <label class="btn-soft" style="cursor:pointer">อัปโหลด <input type="file" accept="image/*" hidden onchange="readImageFile(this,'s-wimg','s-wimg-prev')"></label>
+                        <button type="button" class="btn-danger" onclick="clearFieldImage('s-wimg','s-wimg-prev')">ลบ</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>รูปโปรไฟล์กล่องติดต่อ</label>
+                  <div class="img-box">
+                    <img id="s-cimg-prev" class="img-prev" alt="">
+                    <div style="flex:1;min-width:130px;display:flex;flex-direction:column;gap:6px">
+                      <input id="s-cimg" placeholder="URL หรืออัปโหลด" oninput="previewUrl('s-cimg','s-cimg-prev')">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <label class="btn-soft" style="cursor:pointer">อัปโหลด <input type="file" accept="image/*" hidden onchange="readImageFile(this,'s-cimg','s-cimg-prev')"></label>
+                        <button type="button" class="btn-danger" onclick="clearFieldImage('s-cimg','s-cimg-prev')">ลบ</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>รูปคิวอาร์โค้ดโอนเงิน</label>
+                  <div class="img-box">
+                    <img id="s-qr-prev" class="img-prev" alt="">
+                    <div style="flex:1;min-width:130px;display:flex;flex-direction:column;gap:6px">
+                      <input id="s-qr" placeholder="URL QR หรืออัปโหลด" oninput="previewUrl('s-qr','s-qr-prev',DEFAULT_QR)">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap">
+                        <label class="btn-soft" style="cursor:pointer">อัปโหลด <input type="file" accept="image/*" hidden onchange="readImageFile(this,'s-qr','s-qr-prev')"></label>
+                        <button type="button" class="btn-danger" onclick="clearFieldImage('s-qr','s-qr-prev',DEFAULT_QR)">ลบ</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:14px">
+                <button type="submit" class="btn" id="save-store-btn">บันทึกข้อมูลร้านทั้งหมด</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-card">
+            <h3>จัดการรายการของแจกฟรี</h3>
+            <form id="fform" onsubmit="addFreebie(event)" style="margin-bottom:14px">
+              <div class="form-grid three">
+                <div class="field">
+                  <label>ชื่อของแจกฟรี *</label>
+                  <input id="f-name" required placeholder="เช่น สติกเกอร์ไลน์ 25 Coins">
+                </div>
+                <div class="field">
+                  <label>ช่องทางรับของแจก *</label>
+                  <select id="f-del">
+                    <option value="line">ลิงก์ LINE</option>
+                    <option value="gmail">เมล @gmail.com เท่านั้น</option>
+                    <option value="both">ใช้ทั้งลิงก์ LINE และ @gmail.com</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>รายละเอียด *</label>
+                  <input id="f-desc" required placeholder="จัดส่งผ่านลิงก์ LINE ของลูกค้า">
+                </div>
+              </div>
+              <div style="margin-top:10px">
+                <button type="submit" class="btn" id="add-freebie-btn">เพิ่มของแจกฟรี</button>
+              </div>
+            </form>
+            <div class="admin-list" id="admin-flist"></div>
+          </div>
+
+          <div class="admin-card">
+            <h3>เปลี่ยนรหัสผ่านบัญชีแอดมิน</h3>
+            <div class="form-grid two">
+              <div class="field">
+                <label>รหัสผ่านใหม่</label>
+                <input id="new-admin-pw" type="password" placeholder="กรอกรหัสผ่านใหม่ (อย่างน้อย 6 ตัวอักษร)">
+              </div>
+              <div class="field" style="justify-content:flex-end">
+                <button type="button" class="btn" id="change-pw-btn" onclick="changeAdminPassword()">บันทึกรหัสผ่านใหม่</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot"><b id="foot-brand">Haruka</b><span id="foot-text">ขอบคุณที่แวะมานะคะ</span></footer>
+</main>
+
+<!-- Fixed Side Hamburger Drawer Menu -->
+<div class="back" id="back" onclick="closeMenu()"></div>
+<aside class="menu" id="menu" aria-label="เมนูหลัก">
+  <div class="mhead"><span id="menu-brand">Haruka</span><button class="x" aria-label="ปิดเมนู" onclick="closeMenu()">✕</button></div>
+  <div id="menulist"></div>
+</aside>
+
+<!-- Product Detail & Slip Zoom Bottom Sheet -->
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet-in">
+    <div class="sheet-top"><button class="x" aria-label="ปิดรายละเอียด" onclick="closeSheet()">✕</button></div>
+    <div id="sheetin"></div>
+  </div>
+</div>
+
+<!-- Floating Back-to-Top Button -->
+<button type="button" class="to-top" id="to-top" aria-label="เลื่อนขึ้นด้านบนสุด" title="ขึ้นด้านบนสุด" onclick="scrollToTop()">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<div id="toast"></div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+const SUPABASE_URL = 'https://xnerabpwedynvwsehazm.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhuZXJhYnB3ZWR5bnZ3c2VoYXptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMjE3MzYsImV4cCI6MjExMTc5NzczNn0.B3cYMyHMIaxfRLDwZGqVqRTvkJcqh5gw2kPpIW1kUUo';
+
+const sb = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const SUBS = {
+  'กลุ่มไลน์': ['กลุ่มบล็อก', 'กลุ่มตูน', 'กลุ่มของตกแต่ง', 'กลุ่มฟอนต์', 'กลุ่มพื้นหลัง', 'กลุ่มรวม'],
+  'ฟอนต์': ['เครือ wiht', 'เครือละมุน', 'เครือพาสเทล'],
+  'บรัชวาดรูป': ['เครือคุณกิ', 'เครือมินิมอล', 'เครือสีน้ำ'],
+  'คอร์สสอนต่างๆ': ['คอร์สสอนทำป้าย', 'สอนทำเว็บ', 'สอนระบายสี', 'สอนทำฟอนต์ขาย']
+};
+const CATS = ['ทั้งหมด', ...Object.keys(SUBS)];
+const GLYPH = {
+  'กลุ่มไลน์': 'LINE',
+  'ฟอนต์': 'Aa',
+  'บรัชวาดรูป': 'Brush',
+  'คอร์สสอนต่างๆ': 'Course'
+};
+
+const DEFAULT_MASCOT = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='80' fill='%23FFE9F0'/%3E%3Cpath d='M36 68L26 28l36 22zM124 68l10-28-36 22z' fill='%23F4B6C2' stroke='%235A3E2E' stroke-width='4' stroke-linejoin='round'/%3E%3Cellipse cx='80' cy='88' rx='50' ry='42' fill='%23FFFDF9' stroke='%235A3E2E' stroke-width='4'/%3E%3Ccircle cx='61' cy='84' r='5' fill='%235A3E2E'/%3E%3Ccircle cx='99' cy='84' r='5' fill='%235A3E2E'/%3E%3Cellipse cx='48' cy='94' rx='8' ry='5' fill='%23F4B6C2' opacity='.75'/%3E%3Cellipse cx='112' cy='94' rx='8' ry='5' fill='%23F4B6C2' opacity='.75'/%3E%3Cpath d='M75 93l5 5 5-5z' fill='%23EE9DB0'/%3E%3Cpath d='M70 101q5 6 10 0q5 6 10 0' fill='none' stroke='%235A3E2E' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E";
+
+const DEFAULT_QR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='18' fill='%23FFF9F2'/%3E%3Crect x='22' y='22' width='40' height='40' rx='6' fill='none' stroke='%235A3E2E' stroke-width='6'/%3E%3Crect x='34' y='34' width='16' height='16' rx='2' fill='%23B04A6B'/%3E%3Crect x='98' y='22' width='40' height='40' rx='6' fill='none' stroke='%235A3E2E' stroke-width='6'/%3E%3Crect x='110' y='34' width='16' height='16' rx='2' fill='%23B04A6B'/%3E%3Crect x='22' y='98' width='40' height='40' rx='6' fill='none' stroke='%235A3E2E' stroke-width='6'/%3E%3Crect x='34' y='110' width='16' height='16' rx='2' fill='%23B04A6B'/%3E%3Cpath d='M74 26h12v12H74zm0 24h12v24H74zm-48 24h36v12H26zm72 0h40v12H98zm-24 24h24v12H74zm36 12h28v28h-28z' fill='%235A3E2E'/%3E%3C/svg%3E";
+
+const EMPTY_STORE = {
+  brand: 'Haruka',
+  wTag: 'Welcome',
+  wTitle: '',
+  wDesc: '',
+  secTag: 'Shop',
+  secTitle: 'เลือกดูสินค้า',
+  cTitle: '',
+  cDesc: '',
+  footText: '',
+  lineLabel: 'LINE',
+  fbLabel: 'Facebook',
+  lineUrl: '',
+  fbUrl: '',
+  welcomeImg: '',
+  contactImg: '',
+  bankName: '',
+  accNo: '',
+  accName: '',
+  qrImg: '',
+  qrCaption: 'สแกน QR ชำระเงิน',
+  thr: 599
+};
+
+function defaultDeliveryForCat(category) {
+  return (category === 'ฟอนต์' || category === 'บรัชวาดรูป') ? 'gmail' : 'line';
+}
+
+function deliveryLabel(del) {
+  if (del === 'gmail') return 'เมล @gmail.com';
+  if (del === 'both') return 'ลิงก์ LINE + @gmail.com';
+  return 'ลิงก์ LINE';
+}
+
+let P = [];
+let FREE = [];
+let SL = [];
+let SQ = [];
+let STORE = { ...EMPTY_STORE };
+let ORDERS = [];
+let view = 'home', cat = 'ทั้งหมด', sub = 'ทั้งหมด', promo = 'all', sortBy = 'f';
+let cart = [], favs = new Set(), freeId = '', slipData = '';
+let ci = 0, sqi = 0, auto, sqAuto;
+let isLoadingStore = true;
+let storeLoadError = '';
+let isAdminVerified = false;
+const busyActions = new Set();
+
+try { favs = new Set(JSON.parse(localStorage.getItem('hk_favs') || '[]')); } catch (e) {}
+try {
+  const savedCart = JSON.parse(localStorage.getItem('hk_cart') || '[]');
+  const seen = new Set();
+  cart = savedCart.filter(i => {
+    if (!i || !i.id || seen.has(i.id)) return false;
+    seen.add(i.id);
+    return true;
+  }).map(i => ({ id: i.id }));
+} catch (e) {}
+
+const $ = id => document.getElementById(id);
+const isPromo = p => Number(p.price) < Number(p.reg);
+const getWelcomeImg = () => STORE.welcomeImg || DEFAULT_MASCOT;
+const getContactImg = () => STORE.contactImg || STORE.welcomeImg || DEFAULT_MASCOT;
+const getQrImg = () => STORE.qrImg || DEFAULT_QR;
+const saveFavs = () => { try { localStorage.setItem('hk_favs', JSON.stringify([...favs])); } catch (e) {} };
+const saveCart = () => { try { localStorage.setItem('hk_cart', JSON.stringify(cart)); } catch (e) {} };
+
+function clearEl(el) {
+  while (el.firstChild) el.removeChild(el.firstChild);
+}
+
+function setBannerState(message, isError = false) {
+  const el = $('store-state-banner');
+  if (!el) return;
+  if (!message) {
+    el.hidden = true;
+    el.textContent = '';
+    el.classList.remove('err');
+    return;
+  }
+  el.hidden = false;
+  el.textContent = message;
+  el.classList.toggle('err', isError);
+}
+
+async function runBusy(key, btnEl, fn) {
+  if (busyActions.has(key)) return;
+  busyActions.add(key);
+  if (btnEl) btnEl.disabled = true;
+  try {
+    return await fn();
+  } finally {
+    busyActions.delete(key);
+    if (btnEl) btnEl.disabled = false;
+  }
+}
+
+function mapStoreRow(row) {
+  if (!row) return { ...EMPTY_STORE };
+  return {
+    brand: row.brand || 'Haruka',
+    wTag: row.w_tag || 'Welcome',
+    wTitle: row.w_title || '',
+    wDesc: row.w_desc || '',
+    secTag: row.sec_tag || 'Shop',
+    secTitle: row.sec_title || 'เลือกดูสินค้า',
+    cTitle: row.c_title || '',
+    cDesc: row.c_desc || '',
+    footText: row.foot_text || '',
+    lineLabel: row.line_label || 'LINE',
+    fbLabel: row.fb_label || 'Facebook',
+    lineUrl: row.line_url || '',
+    fbUrl: row.fb_url || '',
+    welcomeImg: row.welcome_img || '',
+    contactImg: row.contact_img || '',
+    bankName: row.bank_name || '',
+    accNo: row.acc_no || '',
+    accName: row.acc_name || '',
+    qrImg: row.qr_img || '',
+    qrCaption: row.qr_caption || 'สแกน QR ชำระเงิน',
+    thr: Number(row.thr) > 0 ? Number(row.thr) : 599
+  };
+}
+
+function mapProductRow(row) {
+  return {
+    id: row.id,
+    name: row.name,
+    cat: row.cat,
+    sub: row.sub,
+    del: row.del || 'line',
+    reg: Number(row.reg) || 0,
+    price: Number(row.price) || 0,
+    img: row.img || '',
+    desc: row.desc || ''
+  };
+}
+
+function mapFreebieRow(row) {
+  return {
+    id: row.id,
+    name: row.name,
+    del: row.del || 'line',
+    desc: row.description || ''
+  };
+}
+
+function mapSlideRow(row) {
+  return {
+    id: row.id,
+    slide_type: row.slide_type,
+    sort_order: Number(row.sort_order) || 1,
+    tag: row.tag || '',
+    title: row.title || '',
+    sub: row.sub || '',
+    img: row.img || ''
+  };
+}
+
+function mapOrderRow(row) {
+  return {
+    id: row.id,
+    queueNo: Number(row.queue_no) || 1,
+    createdAt: row.created_at
+      ? new Date(row.created_at).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' })
+      : '',
+    status: row.status,
+    ownerNote: row.owner_note || '',
+    items: Array.isArray(row.items) ? row.items : [],
+    freebie: row.freebie || null,
+    total: Number(row.total) || 0,
+    line: row.line_link || '',
+    gmail: row.gmail_addr || '',
+    fallback: row.fallback_contact || '',
+    note: row.note || '',
+    slip: row.slip_path || ''
+  };
+}
+
+async function fetchStorefrontData() {
+  isLoadingStore = true;
+  storeLoadError = '';
+  setBannerState('กำลังโหลดข้อมูลร้านจากระบบ...', false);
+
+  try {
+    const [settingsRes, slidesRes, productsRes, freebiesRes] = await Promise.all([
+      sb.from('store_settings').select('*').eq('id', 1).maybeSingle(),
+      sb.from('slides').select('*').order('sort_order', { ascending: true }),
+      sb.from('products').select('*').order('created_at', { ascending: false }),
+      sb.from('freebies').select('*').order('created_at', { ascending: true })
+    ]);
+
+    if (settingsRes.error) throw settingsRes.error;
+    if (slidesRes.error) throw slidesRes.error;
+    if (productsRes.error) throw productsRes.error;
+    if (freebiesRes.error) throw freebiesRes.error;
+
+    STORE = mapStoreRow(settingsRes.data);
+    const allSlides = (slidesRes.data || []).map(mapSlideRow);
+    SL = allSlides.filter(s => s.slide_type === 'banner');
+    SQ = allSlides.filter(s => s.slide_type === 'square');
+    P = (productsRes.data || []).map(mapProductRow);
+    FREE = (freebiesRes.data || []).map(mapFreebieRow);
+
+    isLoadingStore = false;
+    setBannerState('', false);
+  } catch (err) {
+    isLoadingStore = false;
+    storeLoadError = err?.message || 'เกิดข้อผิดพลาดในการโหลดข้อมูลร้าน';
+    setBannerState(`เกิดข้อผิดพลาดในการโหลดข้อมูล: ${storeLoadError}`, true);
+    toast('โหลดข้อมูลร้านไม่สำเร็จค่ะ');
+  }
+
+  applyStoreUI();
+  buildCar();
+  buildSquareCar();
+  renderCats();
+  if (view === 'shop') renderShop();
+  if (view === 'favs') renderFavsPage();
+  if (view === 'cart') renderCartPage();
+  if (view === 'queue') renderQueuePage();
+}
+
+function applyStoreUI() {
+  document.title = `${STORE.brand || 'Haruka'} Shop`;
+  $('header-brand').textContent = STORE.brand || 'Haruka';
+  $('menu-brand').textContent = STORE.brand || 'Haruka';
+  $('foot-brand').textContent = STORE.brand || 'Haruka';
+  $('foot-text').textContent = STORE.footText || '';
+
+  $('welcome-tag').textContent = STORE.wTag || 'Welcome';
+  $('welcome-title').textContent = STORE.wTitle || '';
+  $('welcome-desc').textContent = STORE.wDesc || '';
+  $('shop-sec-tag').textContent = STORE.secTag || 'Shop';
+  $('shop-sec-title').textContent = STORE.secTitle || 'เลือกดูสินค้า';
+  $('contact-title').textContent = STORE.cTitle || '';
+  $('contact-desc').textContent = STORE.cDesc || '';
+
+  $('welcome-line-btn').textContent = STORE.lineLabel || 'LINE';
+  $('contact-line-btn').textContent = STORE.lineLabel || 'LINE';
+  $('welcome-fb-btn').textContent = STORE.fbLabel || 'Facebook';
+  $('contact-fb-btn').textContent = STORE.fbLabel || 'Facebook';
+
+  $('welcome-img').src = getWelcomeImg();
+  $('contact-img').src = getContactImg();
+}
+
+function openSocial(type) {
+  const url = type === 'line' ? (STORE.lineUrl || '').trim() : (STORE.fbUrl || '').trim();
+  if (!url) {
+    toast(`ยังไม่ได้ตั้งค่าลิงก์ ${type === 'line' ? 'LINE' : 'Facebook'} ค่ะ`);
+    return false;
+  }
+  window.open(url, '_blank', 'noopener');
+  return false;
+}
+
+async function checkAdminSession() {
+  try {
+    const { data: { session }, error: sessErr } = await sb.auth.getSession();
+    if (sessErr || !session || !session.user) {
+      isAdminVerified = false;
+      return false;
+    }
+    const { data: adminFlag, error: rpcErr } = await sb.rpc('is_admin');
+    if (rpcErr || adminFlag !== true) {
+      isAdminVerified = false;
+      return false;
+    }
+    isAdminVerified = true;
+    return true;
+  } catch (e) {
+    isAdminVerified = false;
+    return false;
+  }
+}
+
+async function showView(v) {
+  view = v;
+  ['home', 'shop', 'favs', 'cart', 'queue', 'admin'].forEach(name => {
+    const el = $('view-' + name);
+    if (el) el.hidden = name !== v;
+  });
+  $('nav-queue').classList.toggle('active-nav', v === 'queue');
+  $('nav-fav').classList.toggle('active-nav', v === 'favs');
+  $('nav-cart').classList.toggle('active-nav', v === 'cart');
+
+  if (v === 'home' || v === 'shop') {
+    $('slot-' + v).appendChild($('filterbox'));
+    $('filterbox').classList.remove('open');
+  }
+  closeMenu();
+  if (v === 'shop') renderShop();
+  if (v === 'favs') renderFavsPage();
+  if (v === 'cart') renderCartPage();
+  if (v === 'queue') await renderQueuePage();
+  if (v === 'admin') await renderAdminGate();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderTabs() {
+  $('tabs').innerHTML = CATS.map(c =>
+    `<button class="tab ${c === cat ? 'on' : ''}" onclick="pickCat('${c}')">${c}</button>`
+  ).join('');
+  const subGroup = $('sub-group');
+  if (cat === 'ทั้งหมด') {
+    subGroup.hidden = true;
+    $('subs').innerHTML = '';
+  } else {
+    subGroup.hidden = false;
+    $('subs').innerHTML = ['ทั้งหมด', ...SUBS[cat]].map(s =>
+      `<button class="sub ${s === sub ? 'on' : ''}" onclick="pickSub('${s}')">${s}</button>`
+    ).join('');
+  }
+}
+
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8 3.2 4.5 6.7 4.5c2 0 3.6 1.1 5.3 3 1.7-1.9 3.3-3 5.3-3 3.5 0 5.7 3.5 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg>';
+
+function productCardHTML(p) {
+  const keys = Object.keys(SUBS);
+  const kIdx = Math.max(0, keys.indexOf(p.cat));
+  const inCart = cart.some(i => i.id === p.id);
+  return `
+  <article class="pcard">
+    <div class="ptile k${kIdx}" onclick="openSheet('${p.id}')">
+      ${p.img ? `<img class="tile-img" src="${p.img}" alt="">` : ''}
+      ${isPromo(p) ? '<span class="ptag">ลดราคา</span>' : ''}
+      <span class="g">${GLYPH[p.cat] || 'Shop'}</span>
+    </div>
+    <button class="heart ${favs.has(p.id) ? 'on' : ''}" aria-label="ถูกใจ" onclick="toggleFav('${p.id}',this)">${HEART}</button>
+    <div class="pinfo">
+      <div class="pname">${p.name}</div>
+      <div class="prow">
+        <div class="pprice">฿${p.price}${isPromo(p) ? `<s>฿${p.reg}</s>` : ''}</div>
+        <button class="plus ${inCart ? 'in-cart' : ''}" aria-label="ใส่ตะกร้า" onclick="add('${p.id}')">${inCart ? '✓' : '+'}</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderShop() {
+  $('shopTitle').textContent = cat === 'ทั้งหมด' ? 'สินค้าทั้งหมด' : cat;
+  if (isLoadingStore) {
+    $('count').textContent = '';
+    $('grid').innerHTML = '';
+    $('empty').style.display = 'block';
+    $('empty').textContent = 'กำลังโหลดรายการสินค้า...';
+    return;
+  }
+  if (storeLoadError) {
+    $('count').textContent = '';
+    $('grid').innerHTML = '';
+    $('empty').style.display = 'block';
+    $('empty').textContent = `เกิดข้อผิดพลาดในการโหลดข้อมูล: ${storeLoadError}`;
+    return;
+  }
+
+  let list = P.filter(p =>
+    (cat === 'ทั้งหมด' || p.cat === cat) &&
+    (sub === 'ทั้งหมด' || p.sub === sub) &&
+    (promo === 'all' || isPromo(p))
+  );
+  if (sortBy === 'a') list.sort((a, b) => a.price - b.price);
+  if (sortBy === 'd') list.sort((a, b) => b.price - a.price);
+
+  $('count').textContent = `${list.length} ชิ้น`;
+  $('empty').innerHTML = 'ไม่พบสินค้าในหมวดหมู่นี้<br><br><button class="btn" onclick="goAll()">ดูสินค้าทั้งหมด</button>';
+  $('empty').style.display = list.length ? 'none' : 'block';
+  $('grid').innerHTML = list.map(productCardHTML).join('');
+}
+
+function renderFavsPage() {
+  if (isLoadingStore) {
+    $('fav-count').textContent = '';
+    $('fav-grid').innerHTML = '';
+    $('fav-empty').style.display = 'block';
+    $('fav-empty').textContent = 'กำลังโหลดรายการที่ถูกใจ...';
+    return;
+  }
+  const list = P.filter(p => favs.has(p.id));
+  $('fav-count').textContent = `${list.length} ชิ้น`;
+  $('fav-empty').innerHTML = 'ยังไม่มีสินค้าที่ถูกใจเลยค่ะ<br>แตะรูปหัวใจที่สินค้าที่ชอบได้เลยนะคะ<br><br><button class="btn" onclick="goAll()">ไปเลือกดูสินค้า</button>';
+  $('fav-empty').style.display = list.length ? 'none' : 'block';
+  $('fav-grid').innerHTML = list.map(productCardHTML).join('');
+}
+
+function pickCat(c) { cat = c; sub = 'ทั้งหมด'; renderTabs(); showView('shop'); }
+function pickSub(s) { sub = s; renderTabs(); renderShop(); }
+function setPromo(m) {
+  promo = m;
+  $('pf-all').classList.toggle('on', m === 'all');
+  $('pf-promo').classList.toggle('on', m === 'promo');
+  if (view === 'shop') renderShop();
+}
+function goAll() { cat = sub = 'ทั้งหมด'; setPromo('all'); renderTabs(); showView('shop'); }
+function goCat(c) { cat = c; sub = 'ทั้งหมด'; renderTabs(); showView('shop'); }
+function goContact() { showView('home'); setTimeout(() => $('contact').scrollIntoView({ behavior: 'smooth', block: 'center' }), 150); }
+function toggleFilter() { $('filterbox').classList.toggle('open'); }
+
+function toggleFav(id, btn) {
+  favs.has(id) ? favs.delete(id) : favs.add(id);
+  saveFavs();
+  if (btn) btn.classList.toggle('on', favs.has(id));
+  updFav();
+  if (view === 'favs') renderFavsPage();
+}
+function updFav() {
+  const e = $('favc');
+  e.textContent = favs.size;
+  e.hidden = !favs.size;
+}
+
+function add(id) {
+  const p = P.find(x => x.id === id);
+  if (!p) return;
+  if (cart.some(i => i.id === id)) {
+    toast('สินค้านี้อยู่ในตะกร้าแล้วค่ะ (1 ชิ้น/ออเดอร์)');
+    return;
+  }
+  cart.push({ id });
+  saveCart();
+  const b = document.querySelector('.cartbtn');
+  b.classList.remove('pop');
+  void b.offsetWidth;
+  b.classList.add('pop');
+  updBadge();
+  if (view === 'shop') renderShop();
+  if (view === 'favs') renderFavsPage();
+  if (view === 'cart') renderCartPage();
+  toast('เพิ่มลงตะกร้าแล้วค่ะ');
+}
+
+function rm(i) {
+  cart.splice(i, 1);
+  saveCart();
+  updBadge();
+  if (view === 'shop') renderShop();
+  if (view === 'favs') renderFavsPage();
+  renderCartPage();
+}
+
+function clearCart() {
+  cart = [];
+  freeId = '';
+  clearSlip();
+  saveCart();
+  updBadge();
+  if (view === 'shop') renderShop();
+  if (view === 'favs') renderFavsPage();
+  renderCartPage();
+  toast('ล้างตะกร้าเรียบร้อยแล้วค่ะ');
+}
+
+function pickFree(id) {
+  if (sumSub() < STORE.thr) {
+    toast(`ยอดซื้อขั้นต่ำ ฿${STORE.thr} ค่ะ`);
+    return;
+  }
+  freeId = freeId === id ? '' : id;
+  renderCartPage();
+}
+
+const sumSub = () => cart.reduce((s, i) => {
+  const p = P.find(x => x.id === i.id);
+  return p ? s + Number(p.price) : s;
+}, 0);
+
+function updBadge() {
+  $('badge').textContent = cart.length;
+}
+
+function getRequiredDelivery() {
+  let needLine = false;
+  let needGmail = false;
+  cart.forEach(it => {
+    const p = P.find(x => x.id === it.id);
+    if (!p) return;
+    if (p.del === 'line' || p.del === 'both') needLine = true;
+    if (p.del === 'gmail' || p.del === 'both') needGmail = true;
+  });
+  const f = FREE.find(x => x.id === freeId);
+  if (f) {
+    if (f.del === 'line' || f.del === 'both') needLine = true;
+    if (f.del === 'gmail' || f.del === 'both') needGmail = true;
+  }
+  return { needLine, needGmail };
+}
+
+function copyAccountNo() {
+  const acc = (STORE.accNo || '').trim();
+  if (!acc) return;
+  try {
+    navigator.clipboard.writeText(acc);
+  } catch (e) {
+    const tmp = document.createElement('textarea');
+    tmp.value = acc;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand('copy');
+    tmp.remove();
+  }
+  toast('คัดลอกเลขบัญชีแล้วค่ะ');
+}
+
+function renderPaymentBox() {
+  const accNo = (STORE.accNo || '').trim();
+  const bankBox = $('pay-bank-info');
+  clearEl(bankBox);
+
+  const bankLine = document.createElement('div');
+  const bankBold = document.createElement('b');
+  bankBold.textContent = STORE.bankName || 'ช่องทางโอนเงิน';
+  bankLine.appendChild(bankBold);
+  bankBox.appendChild(bankLine);
+
+  if (accNo) {
+    const accRow = document.createElement('div');
+    accRow.className = 'acc-row';
+    const span = document.createElement('span');
+    span.appendChild(document.createTextNode('เลขบัญชี: '));
+    const accBold = document.createElement('b');
+    accBold.style.color = 'var(--pink-s)';
+    accBold.textContent = accNo;
+    span.appendChild(accBold);
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-soft';
+    btn.style.padding = '4px 10px';
+    btn.style.fontSize = '11px';
+    btn.textContent = 'คัดลอกเลขบัญชี';
+    btn.onclick = copyAccountNo;
+
+    accRow.appendChild(span);
+    accRow.appendChild(btn);
+    bankBox.appendChild(accRow);
+  }
+
+  const nameLine = document.createElement('div');
+  nameLine.textContent = `ชื่อบัญชี: ${STORE.accName || '-'}`;
+  bankBox.appendChild(nameLine);
+
+  $('pay-qr-img').src = getQrImg();
+  $('pay-qr-caption').textContent = STORE.qrCaption || 'สแกน QR ชำระเงิน';
+}
+
+function handleSlipUpload(fileInput) {
+  const file = fileInput.files && fileInput.files[0];
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) {
+    toast('ไฟล์สลิปใหญ่เกิน 2MB ค่ะ');
+    fileInput.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    slipData = reader.result;
+    $('slip-prev').src = slipData;
+    $('slip-prev').hidden = false;
+    $('slip-clear-btn').hidden = false;
+    $('slip-status-txt').textContent = `แนบสลิปเรียบร้อย (${file.name})`;
+  };
+  reader.readAsDataURL(file);
+  fileInput.value = '';
+}
+
+function clearSlip() {
+  slipData = '';
+  if ($('slip-prev')) {
+    $('slip-prev').src = '';
+    $('slip-prev').hidden = true;
+  }
+  if ($('slip-clear-btn')) $('slip-clear-btn').hidden = true;
+  if ($('slip-status-txt')) $('slip-status-txt').textContent = 'กรุณาอัปโหลดรูปสลิปเพื่อยืนยันคำสั่งซื้อ';
+}
+
+function buildOrderText() {
+  const sub = sumSub();
+  const { needLine, needGmail } = getRequiredDelivery();
+  const lineVal = ($('cust-line')?.value || '').trim() || '-';
+  const gmailVal = ($('cust-gmail')?.value || '').trim() || '-';
+  const fallbackVal = ($('cust-fallback')?.value || '').trim() || '-';
+  const noteVal = ($('cust-note')?.value || '').trim();
+  const f = FREE.find(x => x.id === freeId);
+
+  const lines = [`คำสั่งซื้อร้าน ${STORE.brand}`, '--------------------'];
+  cart.forEach(it => {
+    const p = P.find(x => x.id === it.id);
+    if (p) lines.push(`• ${p.name} = ฿${p.price}`);
+  });
+  if (f) lines.push(`ของแจกฟรี: ${f.name} = ฿0`);
+  lines.push(`ยอดชำระสุทธิ: ฿${sub}`);
+  if (needLine) lines.push(`ลิงก์ LINE รับงาน: ${lineVal}`);
+  if (needGmail) lines.push(`อีเมล @gmail.com รับงาน: ${gmailVal}`);
+  lines.push(`ช่องทางติดต่อได้: ${fallbackVal}`);
+  if (noteVal) lines.push(`หมายเหตุถึงร้าน: ${noteVal}`);
+
+  const box = $('order-preview');
+  if (box) box.value = lines.join('\n');
+}
+
+function copyOrderText() {
+  const box = $('order-preview');
+  if (!box || !box.value.trim()) return;
+  try {
+    navigator.clipboard.writeText(box.value);
+  } catch (e) {
+    box.select();
+    document.execCommand('copy');
+  }
+  toast('คัดลอกข้อความสรุปออเดอร์แล้วค่ะ');
+}
+
+async function submitCustomerOrder() {
+  if (!cart.length) return;
+  const { needLine, needGmail } = getRequiredDelivery();
+  const lineVal = ($('cust-line').value || '').trim();
+  const gmailVal = ($('cust-gmail').value || '').trim();
+  const fallbackVal = ($('cust-fallback').value || '').trim();
+  const noteVal = ($('cust-note').value || '').trim();
+
+  if (needLine && !lineVal) {
+    toast('กรุณากรอกลิงก์ LINE สำหรับรับงานค่ะ');
+    $('cust-line').focus();
+    return;
+  }
+  if (needGmail) {
+    if (!gmailVal) {
+      toast('กรุณากรอกอีเมล @gmail.com ค่ะ');
+      $('cust-gmail').focus();
+      return;
+    }
+    if (!/^[^\s@]+@gmail\.com$/i.test(gmailVal)) {
+      toast('ต้องใช้อีเมล @gmail.com เท่านั้นค่ะ');
+      $('cust-gmail').focus();
+      return;
+    }
+  }
+  if (!fallbackVal) {
+    toast('กรุณากรอกช่องทางติดต่อได้ค่ะ');
+    $('cust-fallback').focus();
+    return;
+  }
+  if (!slipData) {
+    toast('กรุณาแนบสลิปการโอนเงินก่อนสั่งซื้อค่ะ');
+    return;
+  }
+
+  const btn = $('submit-order-btn');
+  await runBusy('submit-order', btn, async () => {
+    try {
+      const sub = sumSub();
+      const f = FREE.find(x => x.id === freeId);
+      const itemsSnapshot = cart.map(it => {
+        const p = P.find(x => x.id === it.id);
+        return {
+          name: p.name,
+          del: p.del,
+          price: Number(p.price)
+        };
+      });
+
+      const orderId = 'HK-' + String(Date.now()).slice(-6);
+      const queueNo = (ORDERS.length ? Math.max(...ORDERS.map(o => Number(o.queueNo) || 0)) : 0) + 1;
+
+      const payload = {
+        id: orderId,
+        queue_no: queueNo,
+        status: 'รอตรวจสอบสลิปโอนเงิน',
+        owner_note: '',
+        items: itemsSnapshot,
+        freebie: f ? { id: f.id, name: f.name, del: f.del } : null,
+        freebie_id: f ? f.id : null,
+        total: sub,
+        line_link: needLine ? lineVal : '',
+        gmail_addr: needGmail ? gmailVal : '',
+        fallback_contact: fallbackVal,
+        note: noteVal,
+        slip_path: slipData
+      };
+
+      const { error } = await sb.from('orders').insert(payload);
+      if (error) throw error;
+
+      cart = [];
+      freeId = '';
+      clearSlip();
+      $('cust-line').value = '';
+      $('cust-gmail').value = '';
+      $('cust-fallback').value = '';
+      $('cust-note').value = '';
+      saveCart();
+      updBadge();
+
+      $('queue-query').value = orderId;
+      await showView('queue');
+      toast(`ส่งออเดอร์ ${orderId} เรียบร้อยแล้วค่ะ`);
+    } catch (err) {
+      toast(`ส่งออเดอร์ไม่สำเร็จ: ${err?.message || 'เกิดข้อผิดพลาด'}`);
+    }
+  });
+}
+
+function renderCartPage() {
+  if (isLoadingStore) {
+    $('clear-cart-btn').hidden = true;
+    $('cart-summary').hidden = true;
+    $('cart-items').innerHTML = '<div class="empty" style="display:block">กำลังโหลดข้อมูลตะกร้า...</div>';
+    return;
+  }
+
+  cart = cart.filter(i => P.some(p => p.id === i.id));
+  saveCart();
+  const sub = sumSub();
+  const thr = Number(STORE.thr) || 599;
+  const ok = sub >= thr && sub > 0;
+  if (!ok) freeId = '';
+  const pct = Math.min(100, Math.round(sub / thr * 100));
+  $('pfill').style.width = pct + '%';
+  $('ppct').textContent = pct + '%';
+  $('ptxt').textContent = ok
+    ? 'ปลดล็อกแล้ว เลือกของแจกฟรีได้ด้านล่าง'
+    : `ซื้อเพิ่มอีก ฿${Math.max(0, thr - sub)} เพื่อรับของแจกฟรี`;
+
+  const itemsEl = $('cart-items');
+  $('clear-cart-btn').hidden = !cart.length;
+  if (!cart.length) {
+    itemsEl.innerHTML = '<div class="empty" style="display:block">ตะกร้ายังว่างอยู่เลยค่ะ<br><br><button class="btn" onclick="goAll()">เลือกสินค้า</button></div>';
+    $('cart-summary').hidden = true;
+    return;
+  }
+  $('cart-summary').hidden = false;
+  const keys = Object.keys(SUBS);
+  itemsEl.innerHTML = cart.map((it, i) => {
+    const p = P.find(x => x.id === it.id);
+    const kIdx = Math.max(0, keys.indexOf(p.cat));
+    return `
+    <div class="item">
+      <div class="item-left">
+        <div class="item-thumb k${kIdx}">
+          ${p.img ? `<img src="${p.img}" alt="">` : `<span class="g">${GLYPH[p.cat] || 'Shop'}</span>`}
+        </div>
+        <div style="min-width:0">
+          <h4>${p.name}</h4>
+          <small>${p.cat} · ${deliveryLabel(p.del)}</small>
+        </div>
+      </div>
+      <div style="text-align:right;flex:none">
+        <div style="font-weight:600;color:var(--pink-s)">฿${p.price}</div>
+        <button class="rm" onclick="rm(${i})">ลบ</button>
+      </div>
+    </div>`;
+  }).join('') +
+  (FREE.length ? `
+    <div class="fsel">
+      <h5><span>ของแจกฟรี (ครบ ฿${thr})</span><span>${ok ? 'รับสิทธิ์ได้แล้ว' : `ขาดอีก ฿${thr - sub}`}</span></h5>
+      ${FREE.map(f => `<button class="fopt ${freeId === f.id ? 'on' : ''}" ${ok ? '' : 'disabled'} onclick="pickFree('${f.id}')"><span><b>${f.name}</b> — <small style="color:var(--muted)">${f.desc}</small></span><span>${freeId === f.id ? 'เลือกแล้ว' : '฿0'}</span></button>`).join('')}
+    </div>` : '');
+
+  const { needLine, needGmail } = getRequiredDelivery();
+  $('field-line-wrap').hidden = !needLine;
+  $('field-gmail-wrap').hidden = !needGmail;
+  $('del-req-badge').textContent = (needLine && needGmail)
+    ? 'ต้องกรอกทั้งลิงก์ LINE และ @gmail.com'
+    : (needGmail ? 'ต้องกรอกอีเมล @gmail.com' : 'ต้องกรอกลิงก์ LINE');
+
+  const f = FREE.find(x => x.id === freeId);
+  $('frow').hidden = !f;
+  if (f) $('fname').textContent = f.name;
+  $('sub').textContent = '฿' + sub;
+  $('tot').textContent = '฿' + sub;
+  renderPaymentBox();
+  buildOrderText();
+}
+
+// Queue Tracking View
+async function fetchOrdersForAdmin() {
+  if (!isAdminVerified) {
+    ORDERS = [];
+    updOrdersBadge();
+    return;
+  }
+  const { data, error } = await sb.from('orders').select('*').order('created_at', { ascending: false });
+  if (error) throw error;
+  ORDERS = (data || []).map(mapOrderRow);
+  updOrdersBadge();
+}
+
+async function renderQueuePage() {
+  const box = $('queue-list');
+  const k = ($('queue-query')?.value || '').trim().toLowerCase();
+
+  if (!isAdminVerified) {
+    await checkAdminSession();
+  }
+
+  if (isAdminVerified) {
+    try {
+      await fetchOrdersForAdmin();
+    } catch (e) {}
+  }
+
+  const sourceList = ORDERS;
+  const list = !k ? sourceList : sourceList.filter(o =>
+    (o.id + ' ' + (o.line || '') + ' ' + (o.gmail || '') + ' ' + (o.fallback || '')).toLowerCase().includes(k)
+  );
+
+  $('queue-count').textContent = `${list.length} รายการ`;
+  if (!list.length) {
+    const emptyMsg = !isAdminVerified && !k
+      ? 'กรุณาพิมพ์เลขออเดอร์ (เช่น HK-xxxxxx) หรือช่องทางติดต่อในช่องค้นหาด้านบนเพื่อตรวจสอบคิวของคุณค่ะ'
+      : (sourceList.length ? 'ไม่พบออเดอร์ที่ค้นหา ลองกรอกเลขออเดอร์หรือช่องทางติดต่ออีกครั้งนะคะ' : 'ยังไม่มีรายการคิวส่งงานในขณะนี้ค่ะ');
+    box.innerHTML = `<div class="empty" style="display:block">${emptyMsg}</div>`;
+    return;
+  }
+
+  box.innerHTML = list.map((o, idx) => {
+    const qNumber = o.queueNo || (sourceList.length - idx);
+    const isIssue = o.status === 'มีปัญหา / รอติดต่อลูกค้า';
+    const step1 = true;
+    const step2 = o.status === 'รับเรื่องแล้ว · กำลังเตรียมจัดส่ง' || o.status === 'จัดส่งงานเรียบร้อย';
+    const step3 = o.status === 'จัดส่งงานเรียบร้อย';
+    const stClass = step3 ? 'st-done' : (isIssue ? 'st-issue' : (step2 ? 'st-working' : 'st-pending'));
+
+    const channels = [
+      ...(o.line ? [`ลิงก์ LINE: ${o.line}`] : []),
+      ...(o.gmail ? [`@gmail.com: ${o.gmail}`] : [])
+    ].join(' | ') || '-';
+
+    return `
+    <div class="q-card">
+      <div class="q-top">
+        <div>
+          <span class="q-num">คิวที่ #${qNumber}</span>
+          <b style="font-size:13px">${o.id}</b>
+          <small style="color:var(--muted);margin-left:6px">${o.createdAt}</small>
+        </div>
+        <span class="status-pill ${stClass}">${o.status}</span>
+      </div>
+
+      <div class="stepper">
+        <div class="step-box ${step1 ? 'done' : ''}">1. ตรวจสอบสลิป</div>
+        <div class="step-box ${step2 ? 'done' : ''}">2. รับเรื่องเตรียมส่ง</div>
+        <div class="step-box ${step3 ? 'done' : ''}">3. จัดส่งเรียบร้อย</div>
+      </div>
+
+      <div style="font-size:12px;line-height:1.6">
+        <div><b>รายการสินค้า:</b> ${o.items.map(i => i.name).join(', ')}${o.freebie ? ` + ของแจกฟรี: ${o.freebie.name}` : ''}</div>
+        <div><b>ช่องทางรับงาน:</b> <span style="color:var(--pink-s);word-break:break-all">${channels}</span></div>
+        <div><b>ช่องทางติดต่อได้:</b> ${o.fallback || '-'}</div>
+        <div><b>ยอดชำระ:</b> ฿${o.total}</div>
+      </div>
+
+      ${o.ownerNote ? `<div class="owner-note-box"><b>ข้อความจากทางร้าน:</b> ${o.ownerNote}</div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// Side Hamburger Drawer Menu
+function openMenu() {
+  $('back').classList.add('on');
+  $('menu').classList.add('on');
+}
+
+function closeMenu() {
+  $('back').classList.remove('on');
+  $('menu').classList.remove('on');
+}
+
+function renderMenu() {
+  $('menulist').innerHTML =
+    `<button class="mi" onclick="showView('home')">หน้าแรก</button>
+     <button class="mi" onclick="goAll()">สินค้าทั้งหมด</button>` +
+    Object.keys(SUBS).map(c => `<button class="mi" onclick="goCat('${c}')">${c}</button>`).join('') +
+    `<button class="mi" onclick="showView('queue')">เช็คคิวส่งงาน</button>
+     <button class="mi" onclick="showView('favs')">ที่ถูกใจ</button>
+     <button class="mi" onclick="showView('cart')">ตะกร้าสินค้า</button>
+     <button class="mi" onclick="goContact()">ติดต่อร้าน</button>
+     <button class="mi admin-mi" onclick="showView('admin')">ระบบหลังบ้าน</button>`;
+}
+
+function renderCats() {
+  $('catlist').innerHTML = Object.keys(SUBS).map((c, i) => {
+    const n = P.filter(p => p.cat === c).length;
+    return `<button class="cat" onclick="goCat('${c}')"><div class="cthumb k${i}"><span class="g">${GLYPH[c]}</span></div><h3>${c}</h3><div class="cn">${n} ชิ้น · ${SUBS[c].length} ประเภท</div></button>`;
+  }).join('');
+}
+
+function openSheet(id) {
+  const p = P.find(x => x.id === id);
+  if (!p) return;
+  const kIdx = Math.max(0, Object.keys(SUBS).indexOf(p.cat));
+  const inCart = cart.some(i => i.id === p.id);
+  $('sheetin').innerHTML = `
+    <div class="stile k${kIdx}">${p.img ? `<img class="tile-img" src="${p.img}" alt="">` : ''}<span class="g">${GLYPH[p.cat] || 'Shop'}</span></div>
+    <h3>${p.name}</h3>
+    <div class="chips"><span>${p.cat}</span><span>${p.sub}</span><span>รับงานทาง${deliveryLabel(p.del)}</span></div>
+    <p>${p.desc}</p>
+    <div class="srow"><div class="pprice">฿${p.price}${isPromo(p) ? `<s>฿${p.reg}</s>` : ''}</div><button class="btn" onclick="add('${p.id}');closeSheet()">${inCart ? 'อยู่ในตะกร้าแล้ว' : 'ใส่ตะกร้า'}</button></div>`;
+  $('sheet').classList.add('on');
+}
+
+function openSlipZoom(orderId) {
+  const o = ORDERS.find(x => x.id === orderId);
+  if (!o || !o.slip) return;
+  $('sheetin').innerHTML = `
+    <h3 style="margin-bottom:8px">สลิปโอนเงิน (${o.id})</h3>
+    <div style="text-align:center">
+      <img src="${o.slip}" alt="สลิปโอนเงิน" style="max-width:100%;max-height:66vh;border-radius:18px;border:1.5px solid var(--pink-l)">
+    </div>`;
+  $('sheet').classList.add('on');
+}
+
+function closeSheet() { $('sheet').classList.remove('on'); }
+
+function enableDragScroll(trackEl, onStop) {
+  let isDown = false, startX = 0, scrollLeft = 0, moved = false;
+  trackEl.addEventListener('mousedown', e => {
+    isDown = true;
+    moved = false;
+    startX = e.pageX - trackEl.offsetLeft;
+    scrollLeft = trackEl.scrollLeft;
+    onStop();
+  });
+  window.addEventListener('mouseup', () => { isDown = false; });
+  trackEl.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    const x = e.pageX - trackEl.offsetLeft;
+    if (Math.abs(x - startX) > 6) moved = true;
+    trackEl.scrollLeft = scrollLeft - (x - startX) * 1.3;
+  });
+  trackEl.addEventListener('click', e => {
+    if (moved) {
+      e.stopPropagation();
+      e.preventDefault();
+      moved = false;
+    }
+  }, true);
+}
+
+// Top Landscape Banner Carousel
+function buildCar() {
+  const t = $('track');
+  if (!SL.length) {
+    t.innerHTML = '';
+    $('dots').innerHTML = '';
+    return;
+  }
+  t.innerHTML = SL.map((s, i) => `
+    <div class="slide s${i % 4}" onclick="${i === 0 ? 'showView(\'cart\')' : 'goAll()'}">
+      ${s.img ? `<img class="slide-bg-img" src="${s.img}" alt="">` : ''}
+      <i class="sp a">✦</i><i class="sp b">✧</i>
+      <div class="sc"><small>${s.tag}</small><h2>${s.title}</h2><p>${s.sub}</p></div>
+    </div>`).join('');
+  $('dots').innerHTML = SL.map((_, i) => `<button aria-label="สไลด์ ${i + 1}" onclick="goTo(${i},true)"></button>`).join('');
+  t.addEventListener('scroll', () => {
+    const step = t.children[0].offsetWidth + 12;
+    ci = Math.max(0, Math.min(SL.length - 1, Math.round(t.scrollLeft / step)));
+    mark();
+  }, { passive: true });
+  ['pointerdown', 'touchstart', 'wheel'].forEach(e => t.addEventListener(e, stopAuto, { passive: true }));
+  enableDragScroll(t, stopAuto);
+  mark();
+  startAuto();
+}
+
+function mark() {
+  [...$('dots').children].forEach((d, i) => d.classList.toggle('on', i === ci));
+}
+
+function goTo(i, u) {
+  if (!SL.length) return;
+  if (u) stopAuto();
+  const t = $('track');
+  ci = (i + SL.length) % SL.length;
+  t.scrollTo({ left: ci * (t.children[0].offsetWidth + 12), behavior: 'smooth' });
+  mark();
+}
+
+function go(d, u) { goTo(ci + d, u); }
+function startAuto() {
+  if (!SL.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  stopAuto();
+  auto = setInterval(() => go(1), 4500);
+}
+function stopAuto() { clearInterval(auto); }
+
+// Second 1:1 Square Slider
+function buildSquareCar() {
+  const t = $('sq-track');
+  if (!SQ.length) {
+    t.innerHTML = '';
+    $('sq-dots').innerHTML = '';
+    return;
+  }
+  const catNames = Object.keys(SUBS);
+  t.innerHTML = SQ.map((s, i) => {
+    const targetCat = catNames[i] || 'ทั้งหมด';
+    return `
+    <div class="sq-slide s${i % 4}" onclick="goCat('${targetCat}')">
+      ${s.img ? `<img class="slide-bg-img" src="${s.img}" alt="">` : ''}
+      <i class="sp a">✦</i><i class="sp b">✧</i>
+      <div class="sc"><small>${s.tag}</small><h3>${s.title}</h3><p>${s.sub}</p></div>
+    </div>`;
+  }).join('');
+  $('sq-dots').innerHTML = SQ.map((_, i) => `<button aria-label="สไลด์สี่เหลี่ยม ${i + 1}" onclick="goSqTo(${i},true)"></button>`).join('');
+  t.addEventListener('scroll', () => {
+    const step = t.children[0].offsetWidth + 12;
+    sqi = Math.max(0, Math.min(SQ.length - 1, Math.round(t.scrollLeft / step)));
+    markSq();
+  }, { passive: true });
+  ['pointerdown', 'touchstart', 'wheel'].forEach(e => t.addEventListener(e, stopSqAuto, { passive: true }));
+  enableDragScroll(t, stopSqAuto);
+  markSq();
+  startSqAuto();
+}
+
+function markSq() {
+  [...$('sq-dots').children].forEach((d, i) => d.classList.toggle('on', i === sqi));
+}
+
+function goSqTo(i, u) {
+  if (!SQ.length) return;
+  if (u) stopSqAuto();
+  const t = $('sq-track');
+  sqi = (i + SQ.length) % SQ.length;
+  t.scrollTo({ left: sqi * (t.children[0].offsetWidth + 12), behavior: 'smooth' });
+  markSq();
+}
+
+function goSq(d, u) { goSqTo(sqi + d, u); }
+function startSqAuto() {
+  if (!SQ.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  stopSqAuto();
+  sqAuto = setInterval(() => goSq(1), 5200);
+}
+function stopSqAuto() { clearInterval(sqAuto); }
+
+// Admin Session + is_admin() Gate
+async function renderAdminGate() {
+  const ok = await checkAdminSession();
+  $('admin-login-box').hidden = ok;
+  $('admin-panel').hidden = !ok;
+  $('admin-lock-btn').hidden = !ok;
+
+  if (ok) {
+    try {
+      await fetchOrdersForAdmin();
+    } catch (e) {}
+    renderAdmin();
+  } else {
+    const { data: { session } } = await sb.auth.getSession();
+    $('admin-auth-msg').textContent = session && session.user
+      ? 'บัญชีนี้ไม่ได้รับสิทธิ์แอดมิน กรุณาเข้าสู่ระบบด้วยบัญชีแอดมิน'
+      : 'กรุณาเข้าสู่ระบบด้วยบัญชีแอดมินที่ได้รับสิทธิ์';
+    $('admin-pw-input').value = '';
+    setTimeout(() => $('admin-email-input').focus(), 60);
+  }
+}
+
+async function unlockAdmin() {
+  const email = ($('admin-email-input').value || '').trim();
+  const password = $('admin-pw-input').value;
+  if (!email || !password) {
+    toast('กรุณากรอกอีเมลและรหัสผ่านแอดมินค่ะ');
+    return;
+  }
+
+  const btn = $('admin-login-btn');
+  await runBusy('admin-login', btn, async () => {
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) {
+      toast('อีเมลหรือรหัสผ่านไม่ถูกต้องค่ะ');
+      return;
+    }
+    const ok = await checkAdminSession();
+    if (!ok) {
+      await sb.auth.signOut();
+      $('admin-auth-msg').textContent = 'บัญชีนี้ไม่ได้รับสิทธิ์แอดมิน กรุณาเข้าสู่ระบบด้วยบัญชีแอดมิน';
+      toast('บัญชีนี้ไม่ได้รับสิทธิ์แอดมินค่ะ');
+      return;
+    }
+    await renderAdminGate();
+    toast('เข้าสู่ระบบหลังบ้านแล้วค่ะ');
+  });
+}
+
+async function lockAdmin() {
+  await runBusy('admin-logout', $('admin-lock-btn'), async () => {
+    await sb.auth.signOut();
+    isAdminVerified = false;
+    ORDERS = [];
+    updOrdersBadge();
+    await renderAdminGate();
+    toast('ออกจากระบบหลังบ้านแล้วค่ะ');
+  });
+}
+
+async function changeAdminPassword() {
+  const nextPw = ($('new-admin-pw').value || '').trim();
+  if (!nextPw || nextPw.length < 6) {
+    toast('กรุณากรอกรหัสผ่านใหม่อย่างน้อย 6 ตัวอักษรค่ะ');
+    return;
+  }
+  if (!await checkAdminSession()) {
+    await renderAdminGate();
+    return;
+  }
+  await runBusy('change-pw', $('change-pw-btn'), async () => {
+    const { error } = await sb.auth.updateUser({ password: nextPw });
+    if (error) {
+      toast(`เปลี่ยนรหัสผ่านไม่สำเร็จ: ${error.message}`);
+      return;
+    }
+    $('new-admin-pw').value = '';
+    toast('เปลี่ยนรหัสผ่านเรียบร้อยแล้วค่ะ');
+  });
+}
+
+function switchAdminTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.toggle('on', b.dataset.atab === tab));
+  ['orders', 'products', 'slides', 'store'].forEach(n => { $('atab-' + n).hidden = n !== tab; });
+  renderAdmin();
+}
+
+function previewUrl(inputId, imgId, fallbackImg = DEFAULT_MASCOT) {
+  const v = $(inputId).value.trim();
+  $(imgId).src = v || fallbackImg;
+}
+
+function readImageFile(fileInput, targetInputId, targetImgId) {
+  const file = fileInput.files && fileInput.files[0];
+  if (!file) return;
+  if (file.size > 1.5 * 1024 * 1024) {
+    toast('แนะนำรูปไม่เกิน 1.5MB ค่ะ');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    $(targetInputId).value = reader.result;
+    $(targetImgId).src = reader.result;
+  };
+  reader.readAsDataURL(file);
+  fileInput.value = '';
+}
+
+function clearFieldImage(inputId, imgId, fallbackImg = DEFAULT_MASCOT) {
+  $(inputId).value = '';
+  $(imgId).src = fallbackImg;
+}
+
+function populateCatSelect() {
+  $('p-cat').innerHTML = Object.keys(SUBS).map(c => `<option value="${c}">${c}</option>`).join('');
+  populateSubSelect();
+  $('p-del').value = defaultDeliveryForCat($('p-cat').value);
+}
+
+function onAdminCatChange() {
+  populateSubSelect();
+  $('p-del').value = defaultDeliveryForCat($('p-cat').value);
+}
+
+function populateSubSelect(selectedSub) {
+  const c = $('p-cat').value;
+  const list = SUBS[c] || [];
+  $('p-sub').innerHTML = list.map(s => `<option value="${s}">${s}</option>`).join('');
+  if (selectedSub && list.includes(selectedSub)) $('p-sub').value = selectedSub;
+}
+
+function resetProductForm() {
+  $('p-edit-id').value = '';
+  $('pform').reset();
+  populateSubSelect();
+  $('p-del').value = defaultDeliveryForCat($('p-cat').value);
+  $('p-img-prev').src = DEFAULT_MASCOT;
+  $('pform-heading').textContent = 'เพิ่มสินค้าใหม่';
+  $('p-submit-btn').textContent = 'บันทึกสินค้า';
+  $('p-cancel-btn').hidden = true;
+}
+
+function editProduct(id) {
+  const p = P.find(x => x.id === id);
+  if (!p) return;
+  switchAdminTab('products');
+  $('p-edit-id').value = p.id;
+  $('p-name').value = p.name;
+  $('p-cat').value = p.cat;
+  populateSubSelect(p.sub);
+  $('p-del').value = p.del;
+  $('p-reg').value = p.reg;
+  $('p-price').value = p.price;
+  $('p-img').value = p.img || '';
+  $('p-img-prev').src = p.img || DEFAULT_MASCOT;
+  $('p-desc').value = p.desc || '';
+  $('pform-heading').textContent = 'แก้ไขสินค้า';
+  $('p-submit-btn').textContent = 'อัปเดตสินค้า';
+  $('p-cancel-btn').hidden = false;
+  $('pform').scrollIntoView({ behavior: 'smooth' });
+}
+
+async function deleteProduct(id) {
+  if (!await checkAdminSession()) {
+    await renderAdminGate();
+    return;
+  }
+  await runBusy(`del-prod-${id}`, null, async () => {
+    const { error } = await sb.from('products').delete().eq('id', id);
+    if (error) {
+      toast(`ลบสินค้าไม่สำเร็จ: ${error.message}`);
+      return;
+    }
+    P = P.filter(x => x.id !== id);
+    favs.delete(id);
+    cart = cart.filter(i => i.id !== id);
+    saveFavs(); saveCart(); updFav(); updBadge();
+    renderCats(); renderAdminProducts();
+    toast('ลบสินค้าแล้วค่ะ');
+  });
+}
+
+async function saveProduct(e) {
+  e.preventDefault();
+  if (!await checkAdminSession()) {
+    await renderAdminGate();
+    return;
+  }
+  const btn = $('p-submit-btn');
+  await runBusy('save-product', btn, async () => {
+    const editId = $('p-edit-id').value;
+    const rowPayload = {
+      id: editId || 'p_' + Date.now(),
+      name: $('p-name').value.trim(),
+      cat: $('p-cat').value,
+      sub: $('p-sub').value,
+      del: $('p-del').value,
+      reg: Number($('p-reg').value) || 0,
+      price: Number($('p-price').value) || 0,
+      img: $('p-img').value.trim(),
+      desc: $('p-desc').value.trim()
+    };
+
+    const { data, error } = editId
+      ? await sb.from('products').update(rowPayload).eq('id', editId).select().single()
+      : await sb.from('products').insert(rowPayload).select().single();
+
+    if (error) {
+      toast(`บันทึกสินค้าไม่สำเร็จ: ${error.message}`);
+      return;
+    }
+
+    const mapped = mapProductRow(data);
+    if (editId) {
+      const idx = P.findIndex(x => x.id === editId);
+      if (idx > -1) P[idx] = mapped;
+      toast('อัปเดตสินค้าเรียบร้อยแล้วค่ะ');
+    } else {
+      P.unshift(mapped);
+      toast('เพิ่มสินค้าใหม่เรียบร้อยแล้วค่ะ');
+    }
+    renderCats(); renderAdminProducts(); resetProductForm();
+  });
+}
+
+function renderAdminProducts() {
+  $('admin-p-count').textContent = P.length;
+  $('admin-plist').innerHTML = P.map(p => `
+    <div class="admin-row">
+      <div>
+        <h4>${p.name}</h4>
+        <small>${p.cat} · ${p.sub} · ${deliveryLabel(p.del)}</small>
+        <small><b>฿${p.price}</b>${isPromo(p) ? ` <s>฿${p.reg}</s>` : ''}</small>
+      </div>
+      <div class="admin-actions">
+        <button class="btn-soft" onclick="editProduct('${p.id}')">แก้ไข</button>
+        <button class="btn-danger" onclick="deleteProduct('${p.id}')">ลบ</button>
+      </div>
+    </div>`).join('');
+}
+
+function fillStoreForm() {
+  $('s-brand').value = STORE.brand;
+  $('s-wtag').value = STORE.wTag;
+  $('s-wtitle').value = STORE.wTitle;
+  $('s-wdesc').value = STORE.wDesc;
+  $('s-sectag').value = STORE.secTag;
+  $('s-sectitle').value = STORE.secTitle;
+  $('s-foot').value = STORE.footText;
+  $('s-ctitle').value = STORE.cTitle;
+  $('s-cdesc').value = STORE.cDesc;
+  $('s-linelabel').value = STORE.lineLabel;
+  $('s-line').value = STORE.lineUrl;
+  $('s-fblabel').value = STORE.fbLabel;
+  $('s-fb').value = STORE.fbUrl;
+  $('s-bank').value = STORE.bankName || '';
+  $('s-accno').value = STORE.accNo || '';
+  $('s-accname').value = STORE.accName || '';
+  $('s-qrcaption').value = STORE.qrCaption || 'สแกน QR ชำระเงิน';
+  $('s-thr').value = STORE.thr;
+  $('s-wimg').value = STORE.welcomeImg || '';
+  $('s-wimg-prev').src = getWelcomeImg();
+  $('s-cimg').value = STORE.contactImg || '';
+  $('s-cimg-prev').src = getContactImg();
+  $('s-qr').value = STORE.qrImg || '';
+  $('s-qr-prev').src = getQrImg();
+}
+
+async function saveStoreSettings(e) {
+  e.preventDefault();
+  if (!await checkAdminSession()) {
+    await renderAdminGate();
+    return;
+  }
+  await runBusy('save-store', $('save-store-btn'), async () => {
+    const thrVal = Math.max(1, Number($('s-thr').value) || 599);
+    const payload = {
+      id: 1,
+      brand: $('s-brand').value.trim() || 'Haruka',
+      w_tag: $('s-wtag').value.trim() || 'Welcome',
+      w_title: $('s-wtitle').value.trim(),
+      w_desc: $('s-wdesc').value.trim(),
+      sec_tag: $('s-sectag').value.trim() || 'Shop',
+      sec_title: $('s-sectitle').value.trim() || 'เลือกดูสินค้า',
+      foot_text: $('s-foot').value.trim(),
+      c_title: $('s-ctitle').value.trim(),
+      c_desc: $('s-cdesc').value.trim(),
+      line_label: $('s-linelabel').value.trim() || 'LINE',
+      line_url: $('s-line').value.trim(),
+      fb_label: $('s-fblabel').value.trim() || 'Facebook',
+      fb_url: $('s-fb').value.trim(),
+      bank_name: $('s-bank').value.trim(),
+      acc_no: $('s-accno').value.trim(),
+      acc_name: $('s-accname').value.trim(),
+      qr_caption: $('s-qrcaption').value.trim() || 'สแกน QR ชำระเงิน',
+      thr: thrVal,
+      welcome_img: $('s-wimg').value.trim(),
+      contact_img: $('s-cimg').value.trim(),
+      qr_img: $('s-qr').value.trim()
+    };
+
+    const { data, error } = await sb.from('store_settings').upsert(payload).select().single();
+    if (error) {
+      toast(`บันทึกข้อมูลร้านไม่สำเร็จ: ${error.message}`);
+      return;
+    }
+
+    STORE = mapStoreRow(data);
+    applyStoreUI();
+    toast('บันทึกข้อมูลร้านทั้งหมดเรียบร้อยแล้วค่ะ');
+  });
+}
+
+function renderAdminSlides() {
+  $('admin-slist').innerHTML = SL.map((s, i) => `
+    <div class="admin-row" style="flex-direction:column">
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+        <h4>แบนเนอร์ที่ ${i + 1}</h4>
+        <button class="btn-soft" id="save-sl-btn-${i}" onclick="saveSlide(${i})">บันทึก</button>
+      </div>
+      <div class="form-grid" style="width:100%;margin-top:8px">
+        <div class="field"><label>ป้ายแท็ก</label><input id="sl-tag-${i}" value="${s.tag}"></div>
+        <div class="field"><label>หัวข้อใหญ่</label><input id="sl-title-${i}" value="${s.title}"></div>
+        <div class="field"><label>คำอธิบาย</label><input id="sl-sub-${i}" value="${s.sub}"></div>
+        <div class="field">
+          <label>รูปพื้นหลัง</label>
+          <div class="img-box">
+            <img id="sl-prev-${i}" class="img-prev" src="${s.img || DEFAULT_MASCOT}" alt="">
+            <div style="flex:1;min-width:140px;display:flex;flex-direction:column;gap:6px">
+              <input id="sl-img-${i}" value="${s.img || ''}" placeholder="https://... หรืออัปโหลดไฟล์" oninput="previewUrl('sl-img-${i}','sl-prev-${i}')">
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <label class="btn-soft" style="cursor:pointer">อัปโหลดรูป <input type="file" accept="image/*" hidden onchange="readImageFile(this,'sl-img-${i}','sl-prev-${i}')"></label>
+                <button type="button" class="btn-danger" onclick="clearFieldImage('sl-img-${i}','sl-prev-${i}')">ลบรูป</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+
+  $('admin-sqlist').innerHTML = SQ.map((s, i) => `
+    <div class="admin-row" style="flex-direction:column">
+      <div style="width:100%;display:flex;justify-content:space-between;align-items:center">
+        <h4>สไลด์สี่เหลี่ยมที่ ${i + 1}</h4>
+        <button class="btn-soft" id="save-sq-btn-${i}" onclick="saveSqSlide(${i})">บันทึก</button>
+      </div>
+      <div class="form-grid" style="width:100%;margin-top:8px">
+        <div class="field"><label>ป้ายแท็ก</label><input id="sq-tag-${i}" value="${s.tag}"></div>
+        <div class="field"><label>หัวข้อ</label><input id="sq-title-${i}" value="${s.title}"></div>
+        <div class="field"><label>คำอธิบาย</label><input id="sq-sub-${i}" value="${s.sub}"></div>
+        <div class="field">
+          <label>รูปภาพ (1:1)</label>
+          <div class="img-box">
+            <img id="sq-prev-${i}" class="img-prev" src="${s.img || DEFAULT_MASCOT}" alt="">
+            <div style="flex:1;min-width:140px;display:flex;flex-direction:column;gap:6px">
+              <input id="sq-img-${i}" value="${s.img || ''}" placeholder="https://... หรืออัปโหลดไฟล์" oninput="previewUrl('sq-img-${i}','sq-prev-${i}')">
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <label class="btn-soft" style="cursor:pointer">อัปโหลดรูป <input type="file" accept="image/*" hidden onchange="readImageFile(this,'sq-img-${i}','sq-prev-${i}')"></label>
+                <button type="button" class="btn-danger" onclick="clearFieldImage('sq-img-${i}','sq-prev-${i}')">ลบรูป</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+async function saveSlide(i) {
+  if (!await checkAdminSession()) {
+    await renderAdminGate();
+    return;
+  }
+  const current = SL[i];
+  if (!current) return;
+  await runBusy(`save-sl-${i}`, $(`save-sl-btn-${i}`), async () => {
+    const payload = {
+      id: current.id,
+      slide_type: 'banner',
+      sort_order: current.sort_order || (i + 1),
+      tag: $('sl-tag-' + i).value.trim(),
+      title: $('sl-title-' + i).value.trim(),
+      sub: $('sl-sub-' + i).value.trim(),
+      img: $('sl-img-' + i).value.trim()
+    };
+    const { data, error } = await sb.from('slides').upsert(payload).select().single();
+    if (error) {
+      toast(`บันทึกแบนเนอร์ไม่สำเร็จ: ${error.message}`);
+      return;
+    }
+    SL[i] = mapSlideRow(data);
+    buildCar();
+    toast(`บันทึกแบนเนอร์ที่ ${i + 1} แล้วค่ะ`);
+  });
+}
+
+async function saveSqSlide(i) {
+  if (!await checkAdminSession()) {
+    await renderAdminGate();
+    return;
+  }
+  const current = SQ[i];
+  if (!current) return;
+  await runBusy(`save-sq-${i}`, $(`save-sq-btn-${i}`), async () => {
+    const payload = {
+      id: current.id,
+      slide_type: 'square',
+      sort_order: current.sort_order || (i + 1),
+      tag: $('sq-tag-' + i).value.trim(),
+      title: $('sq-title-' + i).value.trim(),
+      sub: $('sq-sub-' + i).value.trim(),
+      img: $('sq-img-' + i).value.trim()
+    };
+    const { data, error } = await sb.from('slides').upsert(payload).select().single();
+    if (error) {
+      toast(`บันทึกสไลด์สี่เหลี่ยมไม่สำเร็จ: ${error.message}`);
+      return;
+    }
+    SQ[i] = mapSlideRow(data);
+    buildSquareCar();
+    toast(`บันทึกสไลด์สี่เหลี่ยมที่ ${i + 1} แล้วค่ะ`);
+  });
+}
+
+async function addFreebie(e) {
+  e.preventDefault();
+  if (!await checkAdminSession()) {
+    await renderAdminGate();
+    return;
+  }
+  const name = $('f-name').value.trim();
+  const description = $('f-desc').value.trim();
+  const del = $('f-del').value;
+  if (!name) return;
+
+  await runBusy('add-freebie', $('add-freebie-btn'), async () => {
+    const payload = {
+      id: 'f_' + Date.now(),
+      name,
+      del,
+      description
+    };
+    const { data, error } = await sb.from('freebies').insert(payload).select().single();
+    if (error) {
+      toast(`เพิ่มของแจกฟรีไม่สำเร็จ: ${error.message}`);
+      return;
+    }
+    FREE.push(mapFreebieRow(data));
+    $('fform').reset();
+    renderAdminFreebies();
+    toast('เพิ่มของแจกฟรีแล้วค่ะ');
+  });
+}
+
+async function deleteFreebie(id) {
+  if (!await checkAdminSession()) {
+    await renderAdminGate();
+    return;
+  }
+  await runBusy(`del-free-${id}`, null, async () => {
+    const { error } = await sb.from('freebies').delete().eq('id', id);
+    if (error) {
+      toast(`ลบของแจกฟรีไม่สำเร็จ: ${error.message}`);
+      return;
+    }
+    FREE = FREE.filter(x => x.id !== id);
+    if (freeId === id) freeId = '';
+    renderAdminFreebies();
+    toast('ลบของแจกฟรีแล้วค่ะ');
+  });
+}
+
+function renderAdminFreebies() {
+  $('admin-flist').innerHTML = FREE.length ? FREE.map(f => `
+    <div class="admin-row">
+      <div><h4>${f.name}</h4><small>${f.desc} · ${deliveryLabel(f.del)}</small></div>
+      <div class="admin-actions"><button class="btn-danger" onclick="deleteFreebie('${f.id}')">ลบ</button></div>
+    </div>`).join('') : '<p style="font-size:12px;color:var(--muted)">ยังไม่มีรายการของแจกฟรีค่ะ</p>';
+}
+
+function updOrdersBadge() {
+  const pending = ORDERS.filter(o => o.status === 'รอตรวจสอบสลิปโอนเงิน').length;
+  const b = $('orders-badge');
+  const qb = $('qbadge');
+  if (b) { b.textContent = pending; b.hidden = !pending; }
+  if (qb) { qb.textContent = ORDERS.length; qb.hidden = !ORDERS.length; }
+}
+
+async function updateOrderStatus(id, newStatus) {
+  if (!await checkAdminSession()) {
+    await renderAdminGate();
+    return;
+  }
+  await runBusy(`st-${id}`, null, async () => {
+    const { error } = await sb.from('orders').update({ status: newStatus }).eq('id', id);
+    if (error) {
+      toast(`อัปเดตสถานะไม่สำเร็จ: ${error.message}`);
+      return;
+    }
+    const o = ORDERS.find(x => x.id === id);
+    if (o) o.status = newStatus;
+    updOrdersBadge();
+    renderAdminOrders();
+    toast('อัปเดตสถานะออเดอร์แล้วค่ะ');
+  });
+}
+
+async function saveOwnerNote(id) {
+  if (!await checkAdminSession()) {
+    await renderAdminGate();
+    return;
+  }
+  const noteVal = ($('onote-' + id)?.value || '').trim();
+  await runBusy(`note-${id}`, null, async () => {
+    const { error } = await sb.from('orders').update({ owner_note: noteVal }).eq('id', id);
+    if (error) {
+      toast(`บันทึกข้อความไม่สำเร็จ: ${error.message}`);
+      return;
+    }
+    const o = ORDERS.find(x => x.id === id);
+    if (o) o.ownerNote = noteVal;
+    toast('บันทึกข้อความแจ้งลูกค้าแล้วค่ะ');
+  });
+}
+
+async function deleteOrder(id) {
+  if (!await checkAdminSession()) {
+    await renderAdminGate();
+    return;
+  }
+  await runBusy(`del-ord-${id}`, null, async () => {
+    const { error } = await sb.from('orders').delete().eq('id', id);
+    if (error) {
+      toast(`ลบออเดอร์ไม่สำเร็จ: ${error.message}`);
+      return;
+    }
+    ORDERS = ORDERS.filter(x => x.id !== id);
+    updOrdersBadge();
+    renderAdminOrders();
+    toast('ลบออเดอร์เรียบร้อยแล้วค่ะ');
+  });
+}
+
+function copyAdminOrder(id) {
+  const o = ORDERS.find(x => x.id === id);
+  if (!o) return;
+  const lines = [
+    `ออเดอร์ ${o.id} (คิวที่ #${o.queueNo || '-'}) · ${o.createdAt}`,
+    ...o.items.map(i => `• ${i.name} = ฿${i.price}`),
+    ...(o.freebie ? [`• ของแจกฟรี: ${o.freebie.name}`] : []),
+    `ยอดสุทธิ: ฿${o.total}`,
+    ...(o.line ? [`ลิงก์ LINE รับงาน: ${o.line}`] : []),
+    ...(o.gmail ? [`@gmail.com รับงาน: ${o.gmail}`] : []),
+    `ช่องทางติดต่อได้: ${o.fallback || '-'}`,
+    ...(o.note ? [`หมายเหตุถึงร้าน: ${o.note}`] : [])
+  ];
+  try { navigator.clipboard.writeText(lines.join('\n')); } catch (e) {}
+  toast('คัดลอกข้อมูลออเดอร์แล้วค่ะ');
+}
+
+function renderAdminOrders() {
+  const filter = $('order-filter-status')?.value || 'all';
+  const list = filter === 'all' ? ORDERS : ORDERS.filter(o => o.status === filter);
+  $('admin-o-count').textContent = list.length;
+  const box = $('admin-olist');
+  if (!list.length) {
+    box.innerHTML = '<p style="font-size:12px;color:var(--muted);text-align:center;padding:24px 0">ยังไม่มีรายการสั่งซื้อในหมวดนี้ค่ะ</p>';
+    return;
+  }
+  box.innerHTML = list.map((o, idx) => {
+    const qNumber = o.queueNo || (ORDERS.length - idx);
+    const stClass = o.status === 'จัดส่งงานเรียบร้อย'
+      ? 'st-done'
+      : (o.status === 'มีปัญหา / รอติดต่อลูกค้า'
+        ? 'st-issue'
+        : (o.status === 'รับเรื่องแล้ว · กำลังเตรียมจัดส่ง' ? 'st-working' : 'st-pending'));
+
+    return `
+    <div class="order-card">
+      <div class="q-top">
+        <div>
+          <span class="q-num">คิว #${qNumber}</span>
+          <b style="font-size:13px">${o.id}</b>
+          <small style="color:var(--muted);margin-left:6px">${o.createdAt}</small>
+        </div>
+        <span class="status-pill ${stClass}">${o.status}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+        <div style="flex:1;font-size:12px;line-height:1.55">
+          ${o.items.map(i => `<div>• ${i.name} <b>(฿${i.price})</b></div>`).join('')}
+          ${o.freebie ? `<div style="color:var(--pink-s)">• ของแจกฟรี: ${o.freebie.name}</div>` : ''}
+          <div style="margin-top:5px"><b>ยอดโอนสุทธิ: ฿${o.total}</b></div>
+          ${o.line ? `<div>ลิงก์ LINE รับงาน: <b style="color:var(--pink-s);word-break:break-all">${o.line}</b></div>` : ''}
+          ${o.gmail ? `<div>@gmail.com รับงาน: <b style="color:var(--pink-s);word-break:break-all">${o.gmail}</b></div>` : ''}
+          <div>ช่องทางติดต่อได้: <b style="word-break:break-all">${o.fallback || '-'}</b></div>
+          ${o.note ? `<div>หมายเหตุถึงร้าน: ${o.note}</div>` : ''}
+        </div>
+        ${o.slip ? `<img src="${o.slip}" class="slip-thumb" alt="สลิปโอนเงิน" title="แตะเพื่อขยายดูสลิป" onclick="openSlipZoom('${o.id}')">` : ''}
+      </div>
+
+      <div style="display:flex;gap:6px;align-items:center;margin-top:4px">
+        <input id="onote-${o.id}" value="${o.ownerNote || ''}" placeholder="พิมพ์ข้อความแจ้งลูกค้าในหน้าเช็คคิว" style="flex:1;background:#FFFDFB;border:1px solid var(--edge);border-radius:99px;padding:6px 12px;font-size:11.5px;outline:0">
+        <button type="button" class="btn-soft" onclick="saveOwnerNote('${o.id}')">แจ้งลูกค้า</button>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;padding-top:8px;border-top:1px dashed var(--edge)">
+        <select aria-label="เปลี่ยนสถานะออเดอร์" onchange="updateOrderStatus('${o.id}',this.value)" style="margin-left:0">
+          <option value="รอตรวจสอบสลิปโอนเงิน" ${o.status === 'รอตรวจสอบสลิปโอนเงิน' ? 'selected' : ''}>รอตรวจสอบสลิปโอนเงิน</option>
+          <option value="รับเรื่องแล้ว · กำลังเตรียมจัดส่ง" ${o.status === 'รับเรื่องแล้ว · กำลังเตรียมจัดส่ง' ? 'selected' : ''}>รับเรื่องแล้ว · กำลังเตรียมจัดส่ง</option>
+          <option value="จัดส่งงานเรียบร้อย" ${o.status === 'จัดส่งงานเรียบร้อย' ? 'selected' : ''}>จัดส่งงานเรียบร้อย</option>
+          <option value="มีปัญหา / รอติดต่อลูกค้า" ${o.status === 'มีปัญหา / รอติดต่อลูกค้า' ? 'selected' : ''}>มีปัญหา / รอติดต่อลูกค้า</option>
+        </select>
+        <div style="display:flex;gap:6px">
+          <button class="btn-soft" onclick="copyAdminOrder('${o.id}')">คัดลอก</button>
+          <button class="btn-danger" onclick="deleteOrder('${o.id}')">ลบ</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderAdmin() {
+  if (!isAdminVerified) return;
+  updOrdersBadge();
+  renderAdminOrders();
+  renderAdminProducts();
+  fillStoreForm();
+  renderAdminSlides();
+  renderAdminFreebies();
+}
+
+async function resetStoreDefaults() {
+  if (!await checkAdminSession()) {
+    await renderAdminGate();
+    return;
+  }
+  await runBusy('reset-defaults', null, async () => {
+    const defaultSlides = [
+      { id: 'banner_1', slide_type: 'banner', sort_order: 1, tag: 'Welcome', title: 'ช้อปครบ ฿599', sub: 'รับของแจกฟรี 1 รายการ', img: '' },
+      { id: 'banner_2', slide_type: 'banner', sort_order: 2, tag: 'Hot pick', title: 'ฟอนต์ & บรัชสุดน่ารัก', sub: 'แตะเพื่อดูสินค้าทั้งหมด', img: '' },
+      { id: 'banner_3', slide_type: 'banner', sort_order: 3, tag: 'New arrival', title: 'ของใหม่มาแล้ว', sub: 'ฟอนต์ บรัช กลุ่มไลน์ คอร์ส', img: '' },
+      { id: 'banner_4', slide_type: 'banner', sort_order: 4, tag: 'Fast delivery', title: 'ส่งไวทาง LINE และ Gmail', sub: 'รับไฟล์หลังตรวจสลิปเรียบร้อย', img: '' },
+      { id: 'square_1', slide_type: 'square', sort_order: 1, tag: 'LINE Group', title: 'กลุ่มไลน์ตกแต่ง', sub: 'อัปเดตไฟล์ใหม่ตลอด', img: '' },
+      { id: 'square_2', slide_type: 'square', sort_order: 2, tag: 'Cute Fonts', title: 'ฟอนต์ลายมือ', sub: 'อ่านง่าย แต่งป้ายสวย', img: '' },
+      { id: 'square_3', slide_type: 'square', sort_order: 3, tag: 'Pro Brushes', title: 'บรัชวาดรูป', sub: 'ระบายฟุ้งละมุนตา', img: '' },
+      { id: 'square_4', slide_type: 'square', sort_order: 4, tag: 'Online Course', title: 'คอร์สเรียนออนไลน์', sub: 'สอนเข้าใจง่ายทำตามได้', img: '' }
+    ];
+
+    const defaultSettings = {
+      id: 1,
+      brand: 'Haruka',
+      w_tag: 'Welcome',
+      w_title: 'ยินดีต้อนรับสู่ร้านฮารุกะ',
+      w_desc: 'สอบถามก่อนสั่งได้นะคะ ตอบไวทาง LINE',
+      sec_tag: 'Shop',
+      sec_title: 'เลือกดูสินค้า',
+      c_title: 'ติดต่อร้านฮารุกะ',
+      c_desc: 'มีคำถามก่อนสั่ง ทักมาได้เลยค่ะ',
+      foot_text: 'ขอบคุณที่แวะมานะคะ',
+      line_label: 'LINE',
+      fb_label: 'Facebook',
+      line_url: '',
+      fb_url: '',
+      welcome_img: '',
+      contact_img: '',
+      bank_name: 'ธนาคารกสิกรไทย (KBank)',
+      acc_no: '000-0-00000-0',
+      acc_name: 'ร้านฮารุกะ (ตั้งค่าเลขบัญชีในหลังบ้าน)',
+      qr_img: '',
+      qr_caption: 'สแกน QR ชำระเงิน',
+      thr: 599
+    };
+
+    const { error: sErr } = await sb.from('store_settings').upsert(defaultSettings);
+    if (sErr) throw sErr;
+    const { error: slErr } = await sb.from('slides').upsert(defaultSlides);
+    if (slErr) throw slErr;
+
+    freeId = '';
+    await fetchStorefrontData();
+    resetProductForm();
+    renderAdmin();
+    toast('รีเซ็ตค่าเริ่มต้นเรียบร้อยแล้วค่ะ');
+  });
+}
+
+function toast(m) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = m;
+  $('toast').appendChild(t);
+  setTimeout(() => {
+    t.style.transition = 'opacity 0.3s';
+    t.style.opacity = '0';
+    setTimeout(() => t.remove(), 300);
+  }, 2400);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeMenu(); closeSheet(); }
+});
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleTopBtn() {
+  const btn = $('to-top');
+  if (btn) btn.classList.toggle('show', window.scrollY > 220);
+}
+
+window.addEventListener('scroll', toggleTopBtn, { passive: true });
+
+// Expose handlers for inline HTML event attributes
+Object.assign(window, {
+  showView,
+  openMenu,
+  closeMenu,
+  openSocial,
+  toggleFilter,
+  pickCat,
+  pickSub,
+  setPromo,
+  goAll,
+  goCat,
+  goContact,
+  toggleFav,
+  add,
+  rm,
+  clearCart,
+  pickFree,
+  copyAccountNo,
+  handleSlipUpload,
+  clearSlip,
+  buildOrderText,
+  copyOrderText,
+  submitCustomerOrder,
+  renderQueuePage,
+  openSheet,
+  openSlipZoom,
+  closeSheet,
+  goTo,
+  go,
+  goSqTo,
+  goSq,
+  unlockAdmin,
+  lockAdmin,
+  changeAdminPassword,
+  switchAdminTab,
+  previewUrl,
+  readImageFile,
+  clearFieldImage,
+  onAdminCatChange,
+  resetProductForm,
+  editProduct,
+  deleteProduct,
+  saveProduct,
+  saveStoreSettings,
+  saveSlide,
+  saveSqSlide,
+  addFreebie,
+  deleteFreebie,
+  updateOrderStatus,
+  saveOwnerNote,
+  deleteOrder,
+  copyAdminOrder,
+  resetStoreDefaults,
+  scrollToTop
+});
+
+// Boot storefront cleanly
+applyStoreUI();
+populateCatSelect();
+renderTabs();
+renderCats();
+renderMenu();
+updFav();
+updBadge();
+updOrdersBadge();
+await checkAdminSession();
+if (isAdminVerified) {
+  try { await fetchOrdersForAdmin(); } catch (e) {}
+}
+await fetchStorefrontData();
+</script>
+</body>
+</html>
